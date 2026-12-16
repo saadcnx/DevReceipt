@@ -1,0 +1,14 @@
+:root {
+  --bg-page: #18181b;
+  --bg-panel: #27272a;
+  --bg-receipt: #fafaf7;
+  --ink-light: #f4f4f5;
+  --ink-muted: #a1a1aa;
+  --ink-receipt: #1c1917;
+  --ink-receipt-muted: #57534e;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --border-dark: #3f3f46;
+  --border-receipt: #d6d3d1;
+  --receipt-width: 380px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevReceipt — GitHub Roast Receipt</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/form.css" />
+  <link rel="stylesheet" href="css/receipt.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">DEVRECEIPT</h1>
+      <p class="app-subtitle">Itemized proof of your questionable GitHub habits.</p>
+    </header>
+
+    <section class="search-panel" aria-label="GitHub username input">
+      <form id="roast-form" class="roast-form">
+        <label for="github-username" class="visually-hidden">GitHub Username</label>
+        <input
+          type="text"
+          id="github-username"
+          class="username-input"
+          placeholder="enter github username (e.g. torvalds)"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="generate-btn" class="generate-btn">Print Receipt</button>
+      </form>
+      <p id="status-message" class="status-message" role="status"></p>
+    </section>
+
+    <section id="receipt-stage" class="receipt-stage hidden" aria-label="Generated receipt">
+      <article id="receipt-card" class="receipt-card"></article>
+      <div class="actions-bar">
+        <button type="button" id="download-btn" class="download-btn">Download Photo (PNG)</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

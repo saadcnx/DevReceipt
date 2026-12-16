@@ -1,0 +1,38 @@
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--ink-light);
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.14em;
+}
+
+.app-subtitle {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none !important;
+}

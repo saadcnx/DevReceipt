@@ -1,0 +1,98 @@
+.receipt-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.receipt-card {
+  width: 100%;
+  max-width: var(--receipt-width);
+  background-color: var(--bg-receipt);
+  color: var(--ink-receipt);
+  padding: 24px 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  border-top: 4px dashed var(--border-receipt);
+  border-bottom: 4px dashed var(--border-receipt);
+}
+
+.receipt-header,
+.receipt-footer {
+  text-align: center;
+}
+
+.receipt-store {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+}
+
+.receipt-meta {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-receipt-muted);
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed var(--border-receipt);
+  margin: 14px 0;
+}
+
+.receipt-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.receipt-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.receipt-item-roast {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-receipt-muted);
+  line-height: 1.35;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.receipt-verdict {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.actions-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.download-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  background-color: var(--bg-panel);
+  color: var(--ink-light);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
