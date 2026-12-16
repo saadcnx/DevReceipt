@@ -1,20 +1,22 @@
 body {
   min-height: 100vh;
   background-color: var(--bg-page);
+  background-image: radial-gradient(circle at 50% 0%, #202024, #18181b 60%);
   color: var(--ink-light);
   font-family: "Courier New", Courier, monospace;
   display: flex;
-  justify-content: center;
-  padding: 32px 16px;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px;
 }
 
 .app-container {
   width: 100%;
-  max-width: 640px;
+  max-width: 420px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .app-header {
@@ -28,11 +30,22 @@ body {
 }
 
 .app-subtitle {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .hidden {
   display: none !important;
+}
+
+@media (max-width: 460px) {
+  body {
+    padding: 28px 12px;
+  }
+
+  .app-title {
+    font-size: 1.6rem;
+  }
 }

@@ -1,10 +1,9 @@
 .search-panel {
   width: 100%;
-  max-width: 480px;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-dark);
   border-radius: 8px;
-  padding: 16px;
+  padding: 18px;
 }
 
 .roast-form {
@@ -21,6 +20,11 @@
   background-color: var(--bg-page);
   color: var(--ink-light);
   font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+
+.username-input::placeholder {
+  color: var(--ink-muted);
 }
 
 .username-input:focus {
@@ -29,17 +33,26 @@
 }
 
 .generate-btn {
+  flex-shrink: 0;
   padding: 10px 16px;
   border: none;
   border-radius: 6px;
   background-color: var(--accent);
   color: #ffffff;
+  font-size: 0.95rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
 .generate-btn:hover {
   background-color: var(--accent-hover);
+}
+
+.generate-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .generate-btn:disabled {
