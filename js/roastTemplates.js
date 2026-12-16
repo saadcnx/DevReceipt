@@ -1,22 +1,30 @@
 export const ROAST_TEMPLATES = {
-  repos: [
-    "Half-finished weekend projects piled higher than your unread tabs.",
-    "Starter templates cloned with optimism and abandoned by Tuesday."
+  stale: [
+    "Repos untouched for 6+ months—your commit history is basically a ghost town.",
+    "Left to gather dust since the last time you swore you'd 'finish it this weekend'."
   ],
-  stars: [
-    "Stars collected mostly from your own alt accounts and moms.",
-    "Proof that popularity is optional when console.log does the heavy lifting."
+  noDesc: [
+    "Zero-description repos forcing everyone to guess what 'test-final-v2' even is.",
+    "Mystery meat repositories with no README or description to save the day."
+  ],
+  forks: [
+    "Forked repos collected like coupons you'll never redeem.",
+    "Cloned other people's hard work and added zero commits of your own."
   ],
   issues: [
     "Open issues treated like decorative houseplants.",
     "Bug reports left marinating until the framework goes obsolete."
   ],
   language: [
-    "Committed to a single language with tunnel vision that rivals a laser.",
-    "Fluent in one stack, allergic to reading error messages."
+    "Heavily leaning on one main language even when another tool would save you pain.",
+    "Committed to your top language with tunnel vision that rivals a laser."
+  ],
+  stars: [
+    "Star count so modest even your own repos look surprised.",
+    "Proof that clean code and stars are completely unrelated variables."
   ],
   ratio: [
-    "Following everyone hoping someone notices your README.",
-    "Crowd energy with solo-dev execution."
+    "Following way more people than follow back—pure unrequited dev energy.",
+    "Loudly following everyone hoping someone notices your contributions."
   ]
 };

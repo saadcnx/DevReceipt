@@ -5,38 +5,63 @@ function pickLine(list, seed) {
 }
 
 export function buildRoastReceipt(metrics) {
-  const seed = metrics.login.length + metrics.publicRepos + metrics.openIssues;
+  const seed =
+    metrics.login.length +
+    metrics.staleCount * 3 +
+    metrics.noDescCount * 5 +
+    metrics.openIssues * 7;
+
+  const stalePrice = metrics.staleCount * 12;
+  const noDescPrice = metrics.noDescCount * 9;
+  const forksPrice = metrics.forkCount * 6;
+  const issuesPrice = metrics.openIssues * 11;
+  const langPrice = Math.max(10, metrics.topLanguageCount * 5);
+  const starsPrice = metrics.totalStars === 0 ? 35 : Math.max(5, 40 - metrics.totalStars * 2);
+  const ratioDiff = Math.max(0, metrics.following - metrics.followers);
+  const ratioPrice = ratioDiff * 3;
 
   const items = [
     {
-      qty: metrics.publicRepos,
-      name: "UNFINISHED REPOS",
-      price: Math.max(19, metrics.publicRepos * 4 + 15),
-      roast: pickLine(ROAST_TEMPLATES.repos, seed)
+      qty: metrics.staleCount,
+      name: "ABANDONED REPOS (6M+)",
+      price: stalePrice,
+      roast: pickLine(ROAST_TEMPLATES.stale, seed)
+    },
+    {
+      qty: metrics.noDescCount,
+      name: "NO-DESCRIPTION REPOS",
+      price: noDescPrice,
+      roast: pickLine(ROAST_TEMPLATES.noDesc, seed + 1)
+    },
+    {
+      qty: metrics.forkCount,
+      name: "UNTOUCHED FORKS",
+      price: forksPrice,
+      roast: pickLine(ROAST_TEMPLATES.forks, seed + 2)
     },
     {
       qty: metrics.openIssues,
-      name: "IGNORED ISSUES",
-      price: Math.max(12, metrics.openIssues * 7 + 9),
-      roast: pickLine(ROAST_TEMPLATES.issues, seed + 1)
+      name: "OPEN ISSUES",
+      price: issuesPrice,
+      roast: pickLine(ROAST_TEMPLATES.issues, seed + 3)
     },
     {
-      qty: 1,
-      name: `MAIN STACK (${metrics.topLanguage.toUpperCase()})`,
-      price: Math.max(25, metrics.languageVariety * 11 + 14),
-      roast: pickLine(ROAST_TEMPLATES.language, seed + 2)
+      qty: metrics.topLanguageCount || 1,
+      name: `MAIN LANG (${metrics.topLanguage.toUpperCase()})`,
+      price: langPrice,
+      roast: pickLine(ROAST_TEMPLATES.language, seed + 4)
     },
     {
       qty: metrics.totalStars,
-      name: "SYMPATHY STARS",
-      price: metrics.totalStars < 10 ? 49 : 15,
-      roast: pickLine(ROAST_TEMPLATES.stars, seed + 3)
+      name: "TOTAL STARS",
+      price: starsPrice,
+      roast: pickLine(ROAST_TEMPLATES.stars, seed + 5)
     },
     {
-      qty: metrics.following,
-      name: "ONE-SIDED FOLLOWS",
-      price: Math.max(8, Math.abs(metrics.following - metrics.followers) * 2 + 5),
-      roast: pickLine(ROAST_TEMPLATES.ratio, seed + 4)
+      qty: ratioDiff,
+      name: "FOLLOW DEFICIT",
+      price: ratioPrice,
+      roast: pickLine(ROAST_TEMPLATES.ratio, seed + 6)
     }
   ];
 
@@ -45,9 +70,9 @@ export function buildRoastReceipt(metrics) {
   const total = subtotal + tax;
 
   const verdict =
-    total > 180
-      ? "VERDICT: Senior-level confidence, junior-level documentation."
-      : "VERDICT: Needs more coffee and fewer 'fix typo' commits.";
+    metrics.staleCount + metrics.noDescCount >= 8
+      ? `VERDICT: ${metrics.sampledRepos} repos scanned—too many unfinished ideas, not enough READMEs.`
+      : `VERDICT: ${metrics.ownedCount} owned repos, ${metrics.totalStars} stars—keep shipping and close some issues.`;
 
   return {
     receiptNo: `DR-${String(seed * 137 + 1000).slice(0, 6)}`,
