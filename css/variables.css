@@ -11,4 +11,7 @@
   --border-dark: #3f3f46;
   --border-receipt: #d6d3d1;
   --receipt-width: 420px;
+  --accent-glow: rgba(249, 115, 22, 0.35);
+  --panel-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --receipt-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.4);
 }

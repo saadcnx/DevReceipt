@@ -11,8 +11,8 @@
   max-width: var(--receipt-width);
   background-color: var(--bg-receipt);
   color: var(--ink-receipt);
-  padding: 24px 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 28px 24px;
+  box-shadow: var(--receipt-shadow);
   border-top: 4px dashed var(--border-receipt);
   border-bottom: 4px dashed var(--border-receipt);
 }
@@ -24,13 +24,15 @@
 
 .receipt-store {
   margin: 0;
-  font-size: 1.25rem;
-  letter-spacing: 0.12em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
 }
 
 .receipt-meta {
   margin: 4px 0 0;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   color: var(--ink-receipt-muted);
 }
 
@@ -46,7 +48,17 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.receipt-item {
+  padding-bottom: 14px;
+  border-bottom: 1px dotted var(--border-receipt);
+}
+
+.receipt-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .receipt-item-top {
@@ -68,13 +80,24 @@
   display: flex;
   justify-content: space-between;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.receipt-total-row + .receipt-total-row {
+  margin-top: 6px;
 }
 
 .receipt-verdict {
-  margin: 10px 0 0;
-  font-size: 0.82rem;
+  margin: 14px 0 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
   font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  background-color: rgba(28, 25, 23, 0.06);
+  border: 1px solid var(--border-receipt);
+  border-radius: 4px;
 }
 
 .actions-bar {
@@ -91,12 +114,14 @@
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
 .download-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background-color: var(--bg-page);
+  transform: translateY(-1px);
 }
 
 .download-btn:focus-visible {

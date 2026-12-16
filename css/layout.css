@@ -20,13 +20,30 @@ body {
 }
 
 .app-header {
+  position: relative;
   text-align: center;
+  padding-top: 4px;
+}
+
+.app-header::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 0 auto 16px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 2px;
 }
 
 .app-title {
   margin: 0;
-  font-size: 2rem;
-  letter-spacing: 0.14em;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #ffffff, #c8c8ce);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .app-subtitle {
