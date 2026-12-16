@@ -1,30 +1,37 @@
 export const ROAST_TEMPLATES = {
   stale: [
-    "Repos untouched for 6+ months—your commit history is basically a ghost town.",
-    "Left to gather dust since the last time you swore you'd 'finish it this weekend'."
+    "6+ months untouched — even git blame forgot who wrote this.",
+    "Sleeping like a laptop battery at 1% with no charger in sight.",
+    "Last pushed when 'just use jQuery' still felt like a hot take."
   ],
   noDesc: [
-    "Zero-description repos forcing everyone to guess what 'test-final-v2' even is.",
-    "Mystery meat repositories with no README or description to save the day."
+    "Zero description — pure hide-and-seek for anyone opening your repo.",
+    "Named like a panic save at 2:47 AM right before demo day.",
+    "Mystery box energy: might be a genius tool, might be an empty folder."
   ],
   forks: [
-    "Forked repos collected like coupons you'll never redeem.",
-    "Cloned other people's hard work and added zero commits of your own."
+    "Forked someone else's repo and stared at it like a gym membership.",
+    "Collecting forks like side quests you never plan to start.",
+    "Forked for 'inspiration', left untouched in the hall of good intentions."
   ],
   issues: [
-    "Open issues treated like decorative houseplants.",
-    "Bug reports left marinating until the framework goes obsolete."
+    "Open issues piling up like laundry on the 'not dirty, not clean' chair.",
+    "Bug reports treated like unread terms & conditions — scrolled right past.",
+    "Issues sitting open so long they deserve a birthday cake."
   ],
   language: [
-    "Heavily leaning on one main language even when another tool would save you pain.",
-    "Committed to your top language with tunnel vision that rivals a laser."
+    "Main character in one language, extra in every other stack.",
+    "Bringing your favorite language to every problem like a hammer on a screw.",
+    " loyal to your top language even when it tests your sanity."
   ],
   stars: [
-    "Star count so modest even your own repos look surprised.",
-    "Proof that clean code and stars are completely unrelated variables."
+    "Star count so shy it hides behind the scrollbar.",
+    "Low stars, high ego — a classic indie dev combo.",
+    "Stars don't pay rent, and clearly neither do these commits."
   ],
   ratio: [
-    "Following way more people than follow back—pure unrequited dev energy.",
-    "Loudly following everyone hoping someone notices your contributions."
+    "Following half the internet hoping someone taps 'Follow' back.",
+    "Big crowd in 'Following', quiet library in 'Followers'.",
+    "Networking like a PR intern with a 5-second pitch."
   ]
 };
