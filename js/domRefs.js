@@ -7,6 +7,8 @@ export function getDomRefs() {
     receiptStage: document.getElementById("receipt-stage"),
     receiptCard: document.getElementById("receipt-card"),
     downloadBtn: document.getElementById("download-btn"),
+    copyBtn: document.getElementById("copy-btn"),
+    recentSearches: document.getElementById("recent-searches"),
     toast: document.getElementById("toast")
   };
 }

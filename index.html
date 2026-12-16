@@ -32,12 +32,14 @@
         <button type="submit" id="generate-btn" class="generate-btn">Print Receipt</button>
       </form>
       <p id="status-message" class="status-message" role="status"></p>
+      <div id="recent-searches" class="recent-searches hidden" aria-label="Recent searches"></div>
     </section>
 
     <section id="receipt-stage" class="receipt-stage hidden" aria-label="Generated receipt">
       <article id="receipt-card" class="receipt-card"></article>
       <div class="actions-bar">
         <button type="button" id="download-btn" class="download-btn">Download Photo (PNG)</button>
+        <button type="button" id="copy-btn" class="download-btn">Copy Text</button>
       </div>
     </section>
   </main>

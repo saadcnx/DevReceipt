@@ -74,3 +74,39 @@
   font-size: 0.85rem;
   color: var(--ink-muted);
 }
+
+.recent-searches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.recent-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.recent-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border-dark);
+  border-radius: 999px;
+  background-color: var(--bg-page);
+  color: var(--ink-light);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.recent-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.recent-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
