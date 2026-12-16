@@ -44,6 +44,20 @@
 
   <div id="toast" class="toast hidden" role="alert"></div>
 
+  <script>
+    if (window.location.protocol === "file:") {
+      const msg = document.getElementById("status-message");
+      if (msg) {
+        msg.textContent = "Tip: Run via a local server (e.g. Live Server) so ES modules load properly.";
+      }
+    }
+    window.addEventListener("error", (e) => {
+      const msg = document.getElementById("status-message");
+      if (msg && !msg.textContent) {
+        msg.textContent = e.message || "Script error occurred.";
+      }
+    });
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

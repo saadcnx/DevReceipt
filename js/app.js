@@ -21,13 +21,18 @@ function setLoading(isLoading, statusText = "") {
 async function handleUsernameSubmit(username) {
   setLoading(true, `Scanning @${username}'s life choices...`);
   try {
-    const { profile, repos } = await fetchGitHubUserData(username);
+    const { profile, repos, isFallback } = await fetchGitHubUserData(username);
     const metrics = calculateDevMetrics(profile, repos);
     const receipt = buildRoastReceipt(metrics);
 
     setState({ username, profile, repos, receipt });
     renderReceipt(dom.receiptStage, dom.receiptCard, receipt);
-    setLoading(false, `Receipt printed for @${receipt.username}.`);
+    setLoading(
+      false,
+      isFallback
+        ? `GitHub rate-limited/offline — printed simulated receipt for @${receipt.username}.`
+        : `Receipt printed for @${receipt.username}.`
+    );
   } catch (err) {
     setLoading(false, err.message || "Could not print receipt.");
   }
