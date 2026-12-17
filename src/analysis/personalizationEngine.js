@@ -130,340 +130,366 @@
     const rawPrice = typeof price === "function" ? price(ctx) : price;
     return {
       qty: 1,
+      tag: template.tag || template.id,
       name: itemName,
       remark: itemRemark,
-      amount: ns.utils.roundCents(rawPrice)
+      amount: ns.utils.roundCents(ns.utils.clamp(rawPrice, 4.5, 19.5))
     };
   }
 
   const TEMPLATES = [
     {
+      id: "polyglot",
+      tag: "polyglot",
+      emphasis: { languageSpread: 1.1, hasPolyglot: 0.9 },
+      min: 0.6,
+      render: (c) =>
+        `${c.repoStats.languageCount} languages on the profile. Not one of them stuck past a weekend.`,
+      item: {
+        name: (c) => `${c.repoStats.languageCount}x Stack Hopper`,
+        remark: (c) =>
+          `Tried ${c.repoStats.languageCount} languages, finished projects in zero of them`,
+        price: (c) => ns.utils.clamp(4 + c.repoStats.languageCount * 1.1, 8.0, 16.5)
+      }
+    },
+    {
       id: "star-drought",
+      tag: "zero-star",
       emphasis: { noStars: 1.0, repoVolume: 0.7, starPower: -0.5, hasHugeStars: -1.0 },
       min: 0.7,
       render: (c) =>
-        `${c.profileStats.publicRepos} public repos, 0 stars. The market has spoken, and it said 'no'.`,
+        `${c.profileStats.publicRepos} public repos and not a single star. Even pity-stars are missing.`,
       item: {
-        name: (c) => `${c.profileStats.publicRepos}x Zero-Star Portfolio`,
-        remark: () => "Shipped with love, received with silence. Even your alt account forgot to star these.",
-        price: (c) => ns.utils.clamp(c.profileStats.publicRepos * 0.35, 6.5, 22)
+        name: (c) => `${c.profileStats.publicRepos}x Unstarred Repos`,
+        remark: () => "Shipped to the void and the void didn't even leave a like",
+        price: (c) => ns.utils.clamp(c.profileStats.publicRepos * 0.3, 6.5, 16.0)
       }
     },
     {
       id: "star-power",
+      tag: "star-power",
       emphasis: { hasBigStars: 1.3, starPower: 0.6 },
       min: 0.8,
       render: (c) =>
         c.repoStats.topStarredRepo
-          ? `'${ns.utils.truncateText(c.repoStats.topStarredRepo.name, 18)}' carries your whole resume with ${ns.utils.formatCompactNumber(c.repoStats.topStarredRepo.stars)} stars.`
-          : `${ns.utils.formatCompactNumber(c.repoStats.totalStars)} stars doing the heavy lifting.`,
+          ? `One repo ('${ns.utils.truncateText(c.repoStats.topStarredRepo.name, 16)}') is carrying the whole profile.`
+          : `${ns.utils.formatCompactNumber(c.repoStats.totalStars)} stars doing all the work here.`,
       item: {
         name: "Star Power Carry",
         remark: (c) =>
           c.repoStats.topStarredRepo
-            ? `${ns.utils.formatCompactNumber(c.repoStats.topStarredRepo.stars)} stars on '${ns.utils.truncateText(c.repoStats.topStarredRepo.name, 16)}' doing the heavy lifting`
-            : `${ns.utils.formatCompactNumber(c.repoStats.totalStars)} stars carrying your reputation`,
+            ? `${ns.utils.formatCompactNumber(c.repoStats.topStarredRepo.stars)} stars on '${ns.utils.truncateText(c.repoStats.topStarredRepo.name, 16)}' paying your rent`
+            : `${ns.utils.formatCompactNumber(c.repoStats.totalStars)} stars covering for the other repos`,
         price: (c) => ns.utils.clamp(12 + Math.log10(c.repoStats.totalStars + 1) * 4, 14, 34)
       }
     },
     {
       id: "veteran-zero",
+      tag: "zero-star",
       emphasis: { tenure: 0.8, noStars: 0.8, repoVolume: 0.5, starPower: -0.8 },
       min: 0.7,
       render: (c) =>
-        `${c.profileStats.accountYears} years on GitHub, ${c.profileStats.publicRepos} repos, 0 stars. Consistency is a virtue.`,
+        `${c.profileStats.accountYears} years on GitHub, ${c.profileStats.publicRepos} repos, 0 stars. At least the commitment is real.`,
       item: {
         name: "Veteran Zero-Star",
         remark: (c) =>
-          `${c.profileStats.accountYears}y, ${c.profileStats.publicRepos} repos, 0 stars. At least you're consistent.`,
+          `${c.profileStats.accountYears}y, ${c.profileStats.publicRepos} repos, 0 stars. Consistent if nothing else`,
         price: () => 9.9
       }
     },
     {
       id: "fork-hoarder",
+      tag: "fork-hoard",
       emphasis: { forkHoard: 1.2, hasForkHoard: 0.8 },
       min: 0.6,
       render: (c) =>
-        `${c.repoStats.forkedRepos} forks, ${c.repoStats.originalRepos} originals. You're a librarian, not an author.`,
+        `${c.repoStats.forkedRepos} forks vs ${c.repoStats.originalRepos} originals. Half the profile belongs to other people.`,
       item: {
-        name: (c) => `${c.repoStats.forkedRepos}x Fork Hoard`,
-        remark: () => "Forked to 'read later'. Never opened again.",
-        price: () => 9.4
+        name: (c) => `${c.repoStats.forkedRepos}x Fork Graveyard`,
+        remark: () => "Forked 'to read later' and never clicked back",
+        price: (c) => ns.utils.clamp(4 + c.repoStats.forkedRepos * 0.85, 6.0, 15.5)
       }
     },
     {
       id: "abandoned",
+      tag: "abandoned",
       emphasis: { abandonment: 1.2, hasAbandoned: 0.9, staleness: 0.5 },
       min: 0.6,
       render: (c) =>
         c.staleRepo
-          ? `'${ns.utils.truncateText(c.staleRepo.name, 18)}' untouched for ${c.staleRepo.days} days. Domain auto-renewal incoming.`
-          : `${c.repoStats.abandonedCount} repos untouched for 6+ months. The domains auto-renew regardless.`,
+          ? `'${ns.utils.truncateText(c.staleRepo.name, 16)}' hasn't been touched in ${c.staleRepo.days} days. The domain auto-renews anyway.`
+          : `${c.repoStats.abandonedCount} repos sitting untouched for over half a year.`,
       item: {
         name: (c) => `${c.repoStats.abandonedCount}x Unfinished Side Projects`,
         remark: (c) =>
           c.staleRepo
-            ? `'${ns.utils.truncateText(c.staleRepo.name, 16)}' untouched for ${c.staleRepo.days} days`
-            : `${c.repoStats.abandonedCount} repos parked indefinitely`,
-        price: (c) => ns.utils.clamp(c.repoStats.abandonedCount * 2.15, 5.5, 28)
-      }
-    },
-    {
-      id: "polyglot",
-      emphasis: { languageSpread: 1.1, hasPolyglot: 0.9 },
-      min: 0.6,
-      render: (c) =>
-        `${c.repoStats.languageCount} languages. None survived a fortnight.`,
-      item: {
-        name: (c) => `${c.repoStats.languageCount}x Shiny Object Syndrome`,
-        remark: () => "Refuses to commit to one stack for 6 months",
-        price: () => 12.6
+            ? `'${ns.utils.truncateText(c.staleRepo.name, 15)}' last pushed ${c.staleRepo.days} days ago`
+            : `${c.repoStats.abandonedCount} repos left on read for 6+ months`,
+        price: (c) => ns.utils.clamp(4.5 + c.repoStats.abandonedCount * 1.25, 6.5, 18.5)
       }
     },
     {
       id: "cowboy",
+      tag: "cowboy",
       emphasis: { cowboy: 1.0, hasCowboy: 0.8 },
       min: 0.6,
       render: (c) =>
-        `${c.activityStats.pushEvents} pushes, ${c.activityStats.prEvents} pull requests. Code review is a myth you've heard of.`,
+        `${c.activityStats.pushEvents} pushes, ${c.activityStats.prEvents} pull requests. Code review is optional where you work.`,
       item: {
         name: "Direct-to-Main Pass",
         remark: (c) =>
-          `${c.activityStats.pushEvents} pushes, ${c.activityStats.prEvents} PRs. Pure yolo deployment.`,
+          `${c.activityStats.pushEvents} pushes straight to main, 0 PRs, 0 regrets`,
         price: () => 10.5
       }
     },
     {
       id: "veteran-cowboy",
+      tag: "cowboy",
       emphasis: { tenure: 0.8, cowboy: 0.8, hasTenure: 0.5 },
       min: 0.7,
       render: (c) =>
-        `${c.profileStats.accountYears} years, never used a pull request. Respect.`,
+        `${c.profileStats.accountYears} years on GitHub and still allergic to pull requests.`,
       item: {
-        name: "Tenured Cowboy",
+        name: "Tenured Cowboy Pass",
         remark: (c) =>
-          `${c.profileStats.accountYears}y on GitHub, 0 PRs. Code review is optional where you come from.`,
+          `${c.profileStats.accountYears}y in, still pushing straight to main like it's 2012`,
         price: () => 13.5
       }
     },
     {
       id: "nocturnal",
+      tag: "nocturnal",
       emphasis: { nocturnal: 1.2, hasLateNight: 0.8 },
       min: 0.6,
       render: (c) =>
-        `${c.activityStats.lateNightEvents} commits after 2AM. Sleep is a build artifact.`,
+        `${c.activityStats.lateNightEvents} commits between midnight and 5AM. That's not a schedule, that's a hostage situation.`,
       item: {
-        name: (c) => `${c.activityStats.lateNightEvents}x 2AM Deploy`,
-        remark: () => "Sleep schedule: 404 Not Found",
-        price: (c) => ns.utils.clamp(c.activityStats.lateNightEvents * 3.5, 6, 21)
+        name: (c) => `${c.activityStats.lateNightEvents}x 2AM Commits`,
+        remark: () => "Pushed at 2AM and wrote 'quick fix' in the message",
+        price: (c) => ns.utils.clamp(5 + c.activityStats.lateNightEvents * 1.35, 6.0, 18.5)
       }
     },
     {
       id: "weekend-warrior",
+      tag: "weekend",
       emphasis: { weekendWarrior: 1.1, hasWeekend: 0.8 },
       min: 0.6,
       render: (c) =>
-        `${c.activityStats.weekendEvents} weekend commits. Grass: untouched.`,
+        `${c.activityStats.weekendEvents} weekend events. Grass has not been touched.`,
       item: {
-        name: "Weekend Workaholic Combo",
-        remark: () => "Commits on Saturday when the sun is out",
+        name: "Weekend Commit Streak",
+        remark: () => "Saturday night spent fixing a CI pipeline instead of going out",
         price: () => 11.2
       }
     },
     {
       id: "issue-debt",
+      tag: "issue-debt",
       emphasis: { issueDebt: 1.0, hasIssueDebt: 0.8 },
       min: 0.6,
       render: (c) =>
-        `${c.repoStats.totalOpenIssues} open issues, ${c.repoStats.abandonedCount} abandoned repos. A backlog is not a personality.`,
+        `${c.repoStats.totalOpenIssues} open issues. Most of them are bug reports you filed against yourself.`,
       item: {
         name: (c) => `${c.repoStats.totalOpenIssues}x Open Issue IOU`,
-        remark: () => "Labeled 'good first issue' and left to rot",
-        price: (c) => ns.utils.clamp(c.repoStats.totalOpenIssues * 0.16, 5.5, 24)
+        remark: () => "Half of these are TODO notes you turned into GitHub issues",
+        price: (c) => ns.utils.clamp(5 + c.repoStats.totalOpenIssues * 0.14, 6.0, 18.0)
       }
     },
     {
       id: "bio-mystery",
+      tag: "bio-mystery",
       emphasis: { bioMystery: 1.2, repoVolume: 0.3 },
       min: 0.8,
-      render: (c) =>
-        `${c.profileStats.publicRepos} repos, no bio. Mysterious or just nothing to say?`,
+      render: () =>
+        "No bio. Either classified information or you just never got around to it.",
       item: {
-        name: "Missing Bio Surcharge",
-        remark: () => "Too mysterious for one sentence about yourself",
+        name: "Missing Bio",
+        remark: () => "One blank line where a personality should be",
         price: () => 4.2
       }
     },
     {
       id: "bio-essay",
+      tag: "bio-essay",
       emphasis: { bioEssay: 1.1, bioMystery: -0.3 },
       min: 0.7,
       render: (c) =>
-        `Bio is ${c.profileStats.bioLength} chars. That's a keynote, not a bio.`,
+        `Bio is ${c.profileStats.bioLength} characters. That's an about page, not a bio.`,
       item: {
-        name: "LinkedIn Bio Essay Tax",
-        remark: (c) => `${c.profileStats.bioLength} chars. Reads like a conference intro.`,
+        name: "Conference Bio Paragraph",
+        remark: (c) => `${c.profileStats.bioLength} chars long and not a single funny line`,
         price: () => 5.8
       }
     },
     {
       id: "follower-gap",
+      tag: "follower-gap",
       emphasis: { socialGap: 1.0, hasFollowerGap: 0.9 },
       min: 0.6,
       render: (c) => {
         const { following, followers } = c.profileStats;
-        const pct = following > 0 ? Math.round((followers / following) * 100) : 0;
-        return `Following ${following}, ${followers} follow back (${pct}%). Unrequited follow energy.`;
+        return `Following ${following} accounts, followed back by ${followers}. The ratio is rough.`;
       },
       item: {
         name: "Unrequited Follow Pack",
         remark: (c) =>
-          `Following ${c.profileStats.following}, only ${c.profileStats.followers} follow back`,
+          `Following ${c.profileStats.following}, followed by ${c.profileStats.followers}`,
         price: () => 6.95
       }
     },
     {
       id: "star-magnet",
+      tag: "star-magnet",
       emphasis: { hasStarMagnet: 1.3, socialGap: 0.3 },
       min: 0.9,
       render: (c) =>
-        `${ns.utils.formatCompactNumber(c.profileStats.followers)} followers. Every typo is public now.`,
+        `${ns.utils.formatCompactNumber(c.profileStats.followers)} followers waiting to quote-tweet your next typo.`,
       item: {
-        name: "Reply-Guy Magnet Field",
+        name: "Public Typo Watch",
         remark: (c) =>
-          `${ns.utils.formatCompactNumber(c.profileStats.followers)} followers watching every typo`,
+          `${ns.utils.formatCompactNumber(c.profileStats.followers)} followers ready to screenshot every mistake`,
         price: () => 15.25
       }
     },
     {
       id: "test-repo",
+      tag: "lazy-docs",
       emphasis: { hasTestRepo: 1.0 },
       min: 0.9,
       render: (c) =>
         c.testRepo
-          ? `Repos named '${ns.utils.truncateText(c.testRepo, 18)}'. The naming is the roast.`
-          : "Repos named 'test123'. The naming is the roast.",
+          ? `A public repo named '${ns.utils.truncateText(c.testRepo, 18)}'. No shame.`
+          : "A public repo named 'test123'. No shame.",
       item: {
-        name: "Lazy Naming Fee",
+        name: "Lazy Repo Naming",
         remark: (c) =>
           c.testRepo
-            ? `'${ns.utils.truncateText(c.testRepo, 16)}' shipped with zero imagination`
-            : "test123, untitled-saas-v4. The naming is the roast.",
+            ? `'${ns.utils.truncateText(c.testRepo, 16)}' is public with a straight face`
+            : "test123 and untitled-saas-v4, both public with a straight face",
         price: () => 7.75
       }
     },
     {
       id: "huge-repo",
+      tag: "huge-repo",
       emphasis: { hasHugeRepo: 1.0 },
       min: 0.9,
       render: (c) =>
         c.repoStats.hugeRepo
-          ? `'${ns.utils.truncateText(c.repoStats.hugeRepo.name, 16)}' weighs ${Math.round(c.repoStats.hugeRepo.size / 1024)}MB. Was that a video?`
-          : "One repo is 90MB. Was that a video?",
+          ? `'${ns.utils.truncateText(c.repoStats.hugeRepo.name, 16)}' is ${Math.round(c.repoStats.hugeRepo.size / 1024)}MB. Did you commit a movie?`
+          : "One repo is over 50MB. Did you commit a movie?",
       item: {
-        name: "Committed Binary Freight",
+        name: "Committed Binary Blob",
         remark: (c) =>
           c.repoStats.hugeRepo
-            ? `'${ns.utils.truncateText(c.repoStats.hugeRepo.name, 16)}' weighs ${Math.round(c.repoStats.hugeRepo.size / 1024)}MB`
-            : "Committed a 90MB binary. Bold.",
+            ? `'${ns.utils.truncateText(c.repoStats.hugeRepo.name, 16)}' is ${Math.round(c.repoStats.hugeRepo.size / 1024)}MB of mystery files`
+            : "Committed a massive binary and pushed it to main",
         price: () => 13.45
       }
     },
     {
       id: "no-description",
+      tag: "lazy-docs",
       emphasis: { hasEmptyDesc: 1.0 },
       min: 0.9,
       render: (c) =>
-        `${c.repoStats.emptyDescCount} repos shipped with zero description. Stealth mode or hiding?`,
+        `${c.repoStats.emptyDescCount} repos with no description. Nobody knows what they do, including you.`,
       item: {
         name: "Description-Free Zone",
         remark: (c) =>
-          `${c.repoStats.emptyDescCount} repos with no description at all`,
+          `${c.repoStats.emptyDescCount} repos shipped with an empty description`,
         price: () => 6.25
       }
     },
     {
       id: "tenure",
+      tag: "tenure",
       emphasis: { tenure: 1.1, hasTenure: 0.9 },
       min: 0.7,
       render: (c) =>
-        `${c.profileStats.accountYears} years on GitHub. You've outlived three JS frameworks.`,
+        `${c.profileStats.accountYears} years on GitHub and still Googling how to undo a commit.`,
       item: {
-        name: "Legacy Code Elder",
+        name: "Legacy Account Tax",
         remark: (c) =>
-          `${c.profileStats.accountYears}y on GitHub and still googling git rebase`,
+          `${c.profileStats.accountYears}y on GitHub and still searching 'git reset hard'`,
         price: () => 8.5
       }
     },
     {
       id: "newbie",
+      tag: "newbie",
       emphasis: { isNewbie: 1.2 },
       min: 0.9,
       render: (c) =>
-        `Account is ${Math.round(c.profileStats.accountYears * 12)} months old. Welcome to the circus.`,
+        `Account is ${Math.max(1, Math.round(c.profileStats.accountYears * 12))} months old and already pushing to main.`,
       item: {
-        name: "New Account Tax",
+        name: "Fresh Account Tax",
         remark: (c) =>
-          `${Math.round(c.profileStats.accountYears * 12)} months old and already this chaotic`,
+          `${Math.max(1, Math.round(c.profileStats.accountYears * 12))} months in and already breaking things`,
         price: () => 5.5
       }
     },
     {
       id: "commit-spammer",
+      tag: "commit-spam",
       emphasis: { commitSpam: 1.0, cowboy: 0.3 },
       min: 0.8,
       render: (c) =>
-        `${c.activityStats.avgCommitsPerPush} commits per push. Did you mean to squash?`,
+        `${c.activityStats.avgCommitsPerPush} commits per push. Did the squash button hurt you?`,
       item: {
-        name: "Commit Spammer Pack",
+        name: "Commit History Spam",
         remark: (c) =>
-          `${c.activityStats.avgCommitsPerPush} commits per push. Squash is a suggestion.`,
+          `${c.activityStats.avgCommitsPerPush} commits per push: 'fix', 'fix2', 'please work'`,
         price: () => 7.25
       }
     },
     {
       id: "hermit",
+      tag: "hermit",
       emphasis: { hasNoEvents: 1.4 },
       min: 0.9,
-      render: () => "No public events. Hermit mode: engaged.",
+      render: () => "Zero public events. Either private repos or total hibernation.",
       item: {
-        name: "Hibernation Dusting",
-        remark: () => "Zero recent public events; private repo hermit",
+        name: "Public Hibernation",
+        remark: () => "Zero recent public events. All work hidden behind private repos",
         price: () => 6.5
       }
     },
     {
       id: "star-only",
+      tag: "star-only",
       emphasis: { isLurker: 1.1, hasNoPushes: 0.5 },
       min: 0.7,
       render: (c) =>
-        `${c.activityStats.watchEvents} stars given, ${c.activityStats.pushEvents} pushes. Professional browser.`,
+        `${c.activityStats.watchEvents} stars given, ${c.activityStats.pushEvents} pushes. More browser than builder.`,
       item: {
         name: "Star-Only Browsing",
-        remark: () => "Starring repos instead of writing your own",
+        remark: () => "More stars given than commits pushed this month",
         price: () => 8.9
       }
     },
     {
       id: "no-language",
+      tag: "no-language",
       emphasis: { hasNoLanguage: 1.2, repoVolume: 0.3 },
       min: 0.8,
       render: (c) =>
-        `${c.repoStats.sampledRepos} repos with no detected language. README-driven development.`,
+        `${c.repoStats.sampledRepos} repos and zero detected languages. All README, no code.`,
       item: {
-        name: "README-Only Portfolio",
-        remark: () => "No detectable primary language (README-driven development)",
+        name: "Markdown Warrior",
+        remark: () => "No detected language. All README, zero runnable code",
         price: () => 11.11
       }
     },
     {
       id: "empty-account",
+      tag: "no-repos",
       emphasis: { hasNoRepos: 1.4, hasNoEvents: 0.8 },
       min: 0.9,
-      render: () => "No repos, no events. Blink twice if you're okay.",
+      render: () => "No repos, no events. Blink twice if this account is okay.",
       item: {
-        name: "Ghost Account",
-        remark: () => "Zero public repos, zero events. A mystery.",
+        name: "Empty Profile",
+        remark: () => "Zero public repos, zero events. Either stealth or abandoned",
         price: () => 4.99
       }
     }
@@ -485,7 +511,7 @@
       text: template.render(ctx)
     }));
 
-    const signature = candidates[0]?.text || "Certified enigma. No data, no mercy.";
+    const signature = candidates[0]?.text || "No public signal to roast. Impressive in itself.";
 
     const personalItems = topTemplates
       .slice(0, 2)

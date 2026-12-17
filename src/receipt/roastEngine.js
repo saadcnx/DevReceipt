@@ -50,7 +50,15 @@
     const closingRemark = pickFrom(CLOSING_REMARKS, seed >> 7);
 
     const roastItems = buildLineItems(profileStats, repoStats, activityStats);
-    const lineItems = [...personalization.personalItems, ...roastItems].slice(0, 8);
+    const seenTags = new Set();
+    const mergedItems = [];
+    for (const item of [...personalization.personalItems, ...roastItems]) {
+      const key = item.tag || item.name;
+      if (seenTags.has(key)) continue;
+      seenTags.add(key);
+      mergedItems.push(item);
+    }
+    const lineItems = mergedItems.slice(0, 7);
     const subtotal = roundCents(lineItems.reduce((sum, item) => sum + item.amount, 0));
     const discount = buildDiscount(profileStats, repoStats, subtotal);
     const taxableBase = Math.max(0, roundCents(subtotal + discount.amount));

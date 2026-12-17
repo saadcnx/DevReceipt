@@ -3,68 +3,68 @@
   ns.config = Object.assign(ns.config || {}, {
     LANGUAGE_ROASTS: {
       JavaScript: {
-        item: "1x node_modules Bag (Heavy)",
-        remark: "Contains 42,000 dependencies to center a div",
+        item: "1x node_modules Tarball",
+        remark: "142MB of transitive dependencies to render a date picker",
         price: 19.99
       },
       TypeScript: {
-        item: "1x 'as any' Escape Hatch",
-        remark: "Types strict until Friday 4:55 PM",
+        item: "1x 'as any' Suppressant",
+        remark: "Strict types everywhere except the three files that matter",
         price: 16.50
       },
       Python: {
-        item: "1x Virtualenv Soup Mix",
-        remark: "Works on my machine (3 conflicting Pythons)",
+        item: "1x Conda Environment Soup",
+        remark: "Three interpreters installed, none of them have requests",
         price: 14.25
       },
       Rust: {
-        item: "1x Borrow Checker Therapy",
-        remark: "Spent 4 hours fighting lifetimes for a CLI tool",
+        item: "1x Lifetime Counseling",
+        remark: "Four hours spent moving a String into a function",
         price: 27.00
       },
       Go: {
-        item: "50x 'if err != nil' Packets",
-        remark: "Zero magic, 80% boilerplate by weight",
+        item: "50x 'if err != nil' Boilerplate",
+        remark: "Copy-pasted from the last handler, verbatim",
         price: 12.80
       },
       Java: {
-        item: "1x AbstractSingletonFactory",
-        remark: "Needs 4GB RAM just to print Hello World",
+        item: "1x FactoryFactoryBuilder",
+        remark: "Six files of XML to print 'Hello, World'",
         price: 22.40
       },
       "C++": {
-        item: "1x Raw Pointer Roulette",
-        remark: "Segfault sold separately, no refunds",
+        item: "1x Segfault Coupon",
+        remark: "Valgrind says line 42, compiler says good luck",
         price: 24.99
       },
       C: {
-        item: "1x Manual Memory Hazard",
-        remark: "Buffer overflow waiting for a rainy day",
+        item: "1x Off-By-One Insurance",
+        remark: "malloc() succeeded, free() is a rumor",
         price: 18.75
       },
       PHP: {
         item: "1x Legacy Spaghetti Tin",
-        remark: "Quietly runs 70% of the web while mocked",
+        remark: "Running 70% of the internet while everyone pretends it doesn't",
         price: 9.99
       },
       Ruby: {
-        item: "1x Rails Magic Wand",
-        remark: "Nobody knows where the method is defined",
+        item: "1x Rails Method Missing",
+        remark: "find_by_whatever works, nobody knows why",
         price: 15.00
       },
       CSS: {
-        item: "1x '!important' Duct Tape",
-        remark: "Z-index currently set to 9999999",
+        item: "1x !important Duct Tape",
+        remark: "z-index: 9999999 and a prayer",
         price: 8.50
       },
       HTML: {
-        item: "1x Div-Inside-Div Combo",
-        remark: "Accessibility audit politely declined",
+        item: "1x div-soup Casserole",
+        remark: "Seven nested divs where a button should be",
         price: 6.25
       },
       Shell: {
-        item: "1x Unquoted Bash Spell",
-        remark: "One missing space away from wiping /",
+        item: "1x Unquoted $PATH Bomb",
+        remark: "One space away from wiping /usr/local",
         price: 13.37
       }
     },
