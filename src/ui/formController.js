@@ -1,43 +1,49 @@
-export function initFormController({ formEl, inputEl, submitBtn, chipEls, onSubmit }) {
-  function setSubmitting(isLoading) {
-    submitBtn.disabled = isLoading;
-    submitBtn.textContent = isLoading ? "WAIT..." : "PRINT";
-  }
+(function (root) {
+  const ns = (root.DevReceipt = root.DevReceipt || {});
 
-  function highlightActiveChip(username) {
-    const normalized = String(username || "").trim().toLowerCase();
-    for (const chip of chipEls) {
-      const matches = (chip.dataset.username || "").toLowerCase() === normalized;
-      chip.classList.toggle("is-active", matches);
+  function initFormController({ formEl, inputEl, submitBtn, chipEls, onSubmit }) {
+    function setSubmitting(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.textContent = isLoading ? "WAIT..." : "PRINT";
     }
-  }
 
-  function triggerPreset(chip) {
-    const sample = chip.dataset.username || "";
-    inputEl.value = sample;
-    highlightActiveChip(sample);
-    onSubmit(sample);
-  }
+    function highlightActiveChip(username) {
+      const normalized = String(username || "").trim().toLowerCase();
+      for (const chip of chipEls) {
+        const matches = (chip.dataset.username || "").toLowerCase() === normalized;
+        chip.classList.toggle("is-active", matches);
+      }
+    }
 
-  formEl.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const username = inputEl.value.trim();
-    highlightActiveChip(username);
-    onSubmit(username);
-  });
+    function triggerPreset(chip) {
+      const sample = chip.dataset.username || "";
+      inputEl.value = sample;
+      highlightActiveChip(sample);
+      onSubmit(sample);
+    }
 
-  for (const chip of chipEls) {
-    chip.addEventListener("click", () => triggerPreset(chip));
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    const targetChip = chipEls.find((chip) => chip.dataset.fkey === event.key);
-    if (targetChip) {
+    formEl.addEventListener("submit", (event) => {
       event.preventDefault();
-      triggerPreset(targetChip);
-    }
-  });
+      const username = inputEl.value.trim();
+      highlightActiveChip(username);
+      onSubmit(username);
+    });
 
-  return { setSubmitting };
-}
+    for (const chip of chipEls) {
+      chip.addEventListener("click", () => triggerPreset(chip));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const targetChip = chipEls.find((chip) => chip.dataset.fkey === event.key);
+      if (targetChip) {
+        event.preventDefault();
+        triggerPreset(targetChip);
+      }
+    });
+
+    return { setSubmitting };
+  }
+
+  ns.ui = Object.assign(ns.ui || {}, { initFormController });
+})(window);
