@@ -45,7 +45,13 @@
           ? createEl("div", { className: "receipt-customer-name", text: customer.displayName })
           : null,
         createEl("div", { className: "receipt-customer-rank", text: customer.rankTitle }),
-        createEl("div", { className: "receipt-store-sub", text: customer.statsLine })
+        createEl("div", { className: "receipt-store-sub", text: customer.statsLine }),
+        customer.personalSignature
+          ? createEl("div", {
+              className: "receipt-customer-signature",
+              text: `> ${customer.personalSignature}`
+            })
+          : null
       ]),
       createEl("div", { className: "receipt-stamp", text: customer.stampText })
     ]);

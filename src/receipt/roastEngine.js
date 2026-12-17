@@ -33,7 +33,7 @@
 
   function generateReceiptModel(devData) {
     const { STORE_LOCATIONS, TECH_DEBT_TAX_RATE, CASHIER_NAMES, PAYMENT_METHODS, CLOSING_REMARKS } = ns.config;
-    const { analyzeProfile, analyzeRepos, analyzeActivity } = ns.analysis;
+    const { analyzeProfile, analyzeRepos, analyzeActivity, buildPersonalization } = ns.analysis;
     const { formatCompactNumber, formatReceiptDate, hashString, pickFrom, roundCents } = ns.utils;
     const { buildLineItems } = ns.receipt;
 
@@ -41,13 +41,16 @@
     const repoStats = analyzeRepos(devData.repos);
     const activityStats = analyzeActivity(devData.events);
 
+    const personalization = buildPersonalization(devData, profileStats, repoStats, activityStats);
+
     const seed = hashString(profileStats.username.toLowerCase());
     const store = pickFrom(STORE_LOCATIONS, seed);
     const cashier = pickFrom(CASHIER_NAMES, seed >> 3);
     const paymentMethod = pickFrom(PAYMENT_METHODS, seed >> 5);
     const closingRemark = pickFrom(CLOSING_REMARKS, seed >> 7);
 
-    const lineItems = buildLineItems(profileStats, repoStats, activityStats);
+    const roastItems = buildLineItems(profileStats, repoStats, activityStats);
+    const lineItems = [...personalization.personalItems, ...roastItems].slice(0, 8);
     const subtotal = roundCents(lineItems.reduce((sum, item) => sum + item.amount, 0));
     const discount = buildDiscount(profileStats, repoStats, subtotal);
     const taxableBase = Math.max(0, roundCents(subtotal + discount.amount));
@@ -74,7 +77,8 @@
         displayName: profileStats.displayName,
         rankTitle: determineRankTitle(profileStats, repoStats),
         stampText: repoStats.totalOpenIssues > 20 ? "DEBT OVERDUE" : "VERIFIED DEV",
-        statsLine: `${profileStats.publicRepos} REPOS | ${formatCompactNumber(repoStats.totalStars)} STARS | ${formatCompactNumber(profileStats.followers)} FOLLOWERS`
+        statsLine: `${profileStats.publicRepos} REPOS | ${formatCompactNumber(repoStats.totalStars)} STARS | ${formatCompactNumber(profileStats.followers)} FOLLOWERS`,
+        personalSignature: personalization.signature
       },
       lineItems,
       summary: {

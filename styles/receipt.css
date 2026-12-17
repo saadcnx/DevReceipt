@@ -244,6 +244,16 @@
   text-transform: uppercase;
 }
 
+.receipt-customer-signature {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ink-primary);
+  margin-top: 3px;
+  padding: 3px 6px;
+  border-left: 2px solid var(--stamp-red);
+  background: rgba(185, 28, 28, 0.06);
+}
+
 .receipt-stamp {
   border: 2px solid var(--stamp-red);
   color: var(--stamp-red);

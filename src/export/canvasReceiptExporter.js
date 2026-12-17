@@ -77,6 +77,7 @@
     const showName =
       model.customer.displayName &&
       model.customer.displayName.toLowerCase() !== model.customer.username.toLowerCase();
+    const hasSignature = Boolean(model.customer.personalSignature);
 
     const itemBlockHeight = wrappedItems.reduce(
       (sum, entry) => sum + 20 + entry.remarkLines.length * 15 + 8,
@@ -87,6 +88,7 @@
       115 +
       74 +
       (showName ? 84 : 68) +
+      (hasSignature ? 34 : 0) +
       36 +
       itemBlockHeight +
       102 +
@@ -94,7 +96,7 @@
       quoteLines.length * 16 +
       (model.isDemo ? 115 : 95);
 
-    return { wrappedItems, quoteLines, showName, totalReceiptHeight };
+    return { wrappedItems, quoteLines, showName, hasSignature, totalReceiptHeight };
   }
 
   function renderToCanvas(model) {
@@ -109,7 +111,7 @@
 
     const measureCanvas = document.createElement("canvas");
     const mCtx = measureCanvas.getContext("2d");
-    const { wrappedItems, quoteLines, showName, totalReceiptHeight } = buildDrawPlan(
+    const { wrappedItems, quoteLines, showName, hasSignature, totalReceiptHeight } = buildDrawPlan(
       mCtx,
       model,
       contentWidth
@@ -214,6 +216,13 @@
     ctx.textAlign = "center";
     ctx.fillText(model.customer.stampText, 0, 3);
     ctx.restore();
+
+    if (hasSignature) {
+      y += 14;
+      ctx.font = "italic 10.5px 'Courier New', monospace";
+      ctx.fillStyle = INK_PRIMARY;
+      ctx.fillText(truncateText(`> ${model.customer.personalSignature}`, 46), left, y);
+    }
 
     y += 16;
     drawDashedLine(ctx, left, right, y, true);

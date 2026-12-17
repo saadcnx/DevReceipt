@@ -9,6 +9,7 @@
       model.store.address,
       `ORDER #${model.meta.orderNumber} | ${model.meta.dateStr} ${model.meta.timeStr}`,
       `CUST: @${model.customer.username} (${model.customer.rankTitle})`,
+      ...(model.customer.personalSignature ? [`> ${model.customer.personalSignature}`] : []),
       divider
     ];
 
