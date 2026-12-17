@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevReceipt — GitHub Habit Roast Receipt Generator</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/controls.css" />
+  <link rel="stylesheet" href="styles/receipt.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-badge">THERMAL POS // GITHUB AUDIT</div>
+      <h1 class="app-title">DevReceipt</h1>
+      <p class="app-subtitle">
+        Insert your GitHub username. Receive an itemized bill for your questionable engineering choices.
+      </p>
+    </header>
+
+    <main class="workspace">
+      <section class="controls-panel" aria-label="Receipt generator controls">
+        <form id="receipt-form" class="search-form" novalidate>
+          <label for="username-input" class="sr-only">GitHub username</label>
+          <div class="input-group">
+            <span class="input-prefix" aria-hidden="true">@</span>
+            <input
+              id="username-input"
+              name="username"
+              type="text"
+              placeholder="e.g. torvalds, gaearon, demo"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="39"
+              required
+            />
+          </div>
+          <button id="generate-btn" type="submit" class="btn btn-primary">
+            Print Receipt
+          </button>
+        </form>
+
+        <div class="sample-row">
+          <span class="sample-label">Try sample:</span>
+          <div class="sample-chips">
+            <button type="button" class="chip-btn" data-username="torvalds">torvalds</button>
+            <button type="button" class="chip-btn" data-username="gaearon">gaearon</button>
+            <button type="button" class="chip-btn" data-username="sindresorhus">sindresorhus</button>
+            <button type="button" class="chip-btn" data-username="demo">demo (offline)</button>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="receipt-stage" class="receipt-stage" aria-label="Generated developer receipt" hidden>
+        <div id="action-bar" class="action-bar">
+          <button id="download-btn" type="button" class="btn btn-accent">
+            Download as Image
+          </button>
+          <button id="copy-text-btn" type="button" class="btn btn-secondary">
+            Copy Text
+          </button>
+          <button id="print-btn" type="button" class="btn btn-secondary">
+            Print
+          </button>
+        </div>
+
+        <div class="receipt-wrapper">
+          <article id="receipt-paper" class="receipt-paper" aria-live="polite"></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Powered by public GitHub API data &amp; petty static analysis.</span>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
