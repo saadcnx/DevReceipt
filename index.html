@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevReceipt — GitHub Habit Roast Receipt Generator</title>
+  <title>DevReceipt — GitHub Habit Audit POS</title>
   <link rel="stylesheet" href="styles/tokens.css" />
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/controls.css" />
@@ -11,71 +11,113 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="app-header">
-      <div class="brand-badge">THERMAL POS // GITHUB AUDIT</div>
-      <h1 class="app-title">DevReceipt</h1>
-      <p class="app-subtitle">
-        Insert your GitHub username. Receive an itemized bill for your questionable engineering choices.
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark">DR-404</span>
+        <h1 class="app-title">DevReceipt</h1>
+      </div>
+      <p class="app-tagline">
+        GitHub activity itemized at retail. No refunds on unmerged PRs.
       </p>
     </header>
 
-    <main class="workspace">
-      <section class="controls-panel" aria-label="Receipt generator controls">
-        <form id="receipt-form" class="search-form" novalidate>
-          <label for="username-input" class="sr-only">GitHub username</label>
-          <div class="input-group">
-            <span class="input-prefix" aria-hidden="true">@</span>
-            <input
-              id="username-input"
-              name="username"
-              type="text"
-              placeholder="e.g. torvalds, gaearon, demo"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              maxlength="39"
-              required
-            />
+    <main class="pos-workbench">
+      <section class="terminal-column" aria-label="Point of sale terminal">
+        <div class="terminal-unit">
+          <div class="terminal-header">
+            <span class="terminal-model">POS UNIT // GITHUB AUDIT</span>
+            <span class="terminal-led" aria-hidden="true">ONLINE</span>
           </div>
-          <button id="generate-btn" type="submit" class="btn btn-primary">
-            Print Receipt
-          </button>
-        </form>
 
-        <div class="sample-row">
-          <span class="sample-label">Try sample:</span>
-          <div class="sample-chips">
-            <button type="button" class="chip-btn" data-username="torvalds">torvalds</button>
-            <button type="button" class="chip-btn" data-username="gaearon">gaearon</button>
-            <button type="button" class="chip-btn" data-username="sindresorhus">sindresorhus</button>
-            <button type="button" class="chip-btn" data-username="demo">demo (offline)</button>
+          <div id="status-banner" class="lcd-display is-idle" role="status" aria-live="polite">
+            <span>READY // ENTER GITHUB HANDLE</span>
+          </div>
+
+          <form id="receipt-form" class="search-form" novalidate>
+            <label for="username-input" class="field-label">CUSTOMER HANDLE</label>
+            <div class="input-row">
+              <div class="input-group">
+                <span class="input-prefix" aria-hidden="true">@</span>
+                <input
+                  id="username-input"
+                  name="username"
+                  type="text"
+                  placeholder="torvalds"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="39"
+                  required
+                />
+              </div>
+              <button id="generate-btn" type="submit" class="btn btn-primary">
+                PRINT
+              </button>
+            </div>
+          </form>
+
+          <div class="fkeys-section">
+            <span class="field-label">PRESET REGISTERS</span>
+            <div class="sample-chips">
+              <button type="button" class="chip-btn" data-username="torvalds">
+                <span class="fkey-tag">F1</span> torvalds
+              </button>
+              <button type="button" class="chip-btn" data-username="gaearon">
+                <span class="fkey-tag">F2</span> gaearon
+              </button>
+              <button type="button" class="chip-btn" data-username="sindresorhus">
+                <span class="fkey-tag">F3</span> sindresorhus
+              </button>
+              <button type="button" class="chip-btn" data-username="demo">
+                <span class="fkey-tag">F4</span> demo
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+        <div id="action-bar" class="action-bar" hidden>
+          <span class="field-label">EXPORT RECEIPT</span>
+          <div class="action-buttons">
+            <button id="download-btn" type="button" class="btn btn-accent">
+              Download as Image
+            </button>
+            <button id="copy-text-btn" type="button" class="btn btn-secondary">
+              Copy Text
+            </button>
+            <button id="print-btn" type="button" class="btn btn-secondary">
+              Print
+            </button>
+          </div>
+        </div>
       </section>
 
-      <section id="receipt-stage" class="receipt-stage" aria-label="Generated developer receipt" hidden>
-        <div id="action-bar" class="action-bar">
-          <button id="download-btn" type="button" class="btn btn-accent">
-            Download as Image
-          </button>
-          <button id="copy-text-btn" type="button" class="btn btn-secondary">
-            Copy Text
-          </button>
-          <button id="print-btn" type="button" class="btn btn-secondary">
-            Print
-          </button>
+      <section class="printer-column" aria-label="Thermal receipt printer">
+        <div class="printer-chassis">
+          <div class="printer-chassis-bar">
+            <span>THERMAL FEED // 80MM</span>
+            <span>AUTO-CUT: ON</span>
+          </div>
+          <div class="printer-slot" aria-hidden="true">
+            <div class="printer-slot-lip"></div>
+          </div>
         </div>
 
-        <div class="receipt-wrapper">
-          <article id="receipt-paper" class="receipt-paper" aria-live="polite"></article>
+        <div id="printer-idle" class="printer-idle-stub">
+          <p class="idle-code">FEED STANDBY</p>
+          <p class="idle-hint">Enter a GitHub handle or press F1–F4 to print receipt.</p>
+        </div>
+
+        <div id="receipt-stage" class="receipt-stage" hidden>
+          <div class="receipt-wrapper">
+            <article id="receipt-paper" class="receipt-paper" aria-live="polite"></article>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <span>Powered by public GitHub API data &amp; petty static analysis.</span>
+      <span>Public GitHub API data &amp; petty static analysis.</span>
+      <span>MODEL DR-404</span>
     </footer>
   </div>
 

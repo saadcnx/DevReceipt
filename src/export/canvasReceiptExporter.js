@@ -1,9 +1,9 @@
 import { generateBarcodePattern } from "../ui/barcodeRenderer.js";
 import { formatCurrency } from "../utils/formatters.js";
 
-const PAPER_BG = "#faf6eb";
-const BG_BACKDROP = "#1b1f27";
-const INK_PRIMARY = "#1a1a1a";
+const PAPER_BG = "#fcfaf2";
+const BG_BACKDROP = "#e5e0d5";
+const INK_PRIMARY = "#161616";
 const INK_SECONDARY = "#4a4a44";
 const STAMP_RED = "#b91c1c";
 const DISCOUNT_GREEN = "#166534";
@@ -126,9 +126,9 @@ function renderToCanvas(model) {
   const bodyHeight = totalReceiptHeight - 16;
 
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 10;
+  ctx.shadowColor = "rgba(20, 20, 20, 0.18)";
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 8;
   ctx.fillStyle = PAPER_BG;
   ctx.fillRect(rx, ry, receiptWidth, bodyHeight);
   ctx.restore();

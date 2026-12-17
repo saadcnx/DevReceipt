@@ -1,7 +1,7 @@
 export function initFormController({ formEl, inputEl, submitBtn, chipEls, onSubmit }) {
   function setSubmitting(isLoading) {
     submitBtn.disabled = isLoading;
-    submitBtn.textContent = isLoading ? "Printing..." : "Print Receipt";
+    submitBtn.textContent = isLoading ? "WAIT..." : "PRINT";
   }
 
   formEl.addEventListener("submit", (event) => {
