@@ -15,6 +15,7 @@ export function analyzeRepos(repos) {
   let zeroStarCount = 0;
   let totalSizeKb = 0;
   let hugeRepo = null;
+  let topStarredRepo = null;
   let hasTestNamedRepo = false;
   let emptyDescCount = 0;
 
@@ -28,6 +29,10 @@ export function analyzeRepos(repos) {
     totalForks += Number(repo.forks_count) || 0;
     totalOpenIssues += Number(repo.open_issues_count) || 0;
     totalSizeKb += size;
+
+    if (!repo.fork && (!topStarredRepo || stars > topStarredRepo.stars)) {
+      topStarredRepo = { name: repo.name, stars };
+    }
 
     if (stars === 0 && !repo.fork) {
       zeroStarCount += 1;
@@ -74,8 +79,10 @@ export function analyzeRepos(repos) {
     emptyDescCount,
     hasTestNamedRepo,
     hugeRepo,
+    topStarredRepo,
     averageSizeKb: list.length > 0 ? Math.round(totalSizeKb / list.length) : 0,
     topLanguages,
+    languageCount: topLanguages.length,
     primaryLanguage: topLanguages[0]?.language || null
   };
 }

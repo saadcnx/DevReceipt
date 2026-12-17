@@ -14,11 +14,14 @@
     <header class="topbar">
       <div class="topbar-brand">
         <span class="brand-mark">DR-404</span>
-        <h1 class="app-title">DevReceipt</h1>
+        <div class="brand-copy">
+          <h1 class="app-title">DevReceipt</h1>
+          <p class="app-tagline">GitHub activity itemized at retail. No refunds on unmerged PRs.</p>
+        </div>
       </div>
-      <p class="app-tagline">
-        GitHub activity itemized at retail. No refunds on unmerged PRs.
-      </p>
+      <div class="topbar-meta">
+        <span>80MM THERMAL AUDIT</span>
+      </div>
     </header>
 
     <main class="pos-workbench">
@@ -57,29 +60,33 @@
           </form>
 
           <div class="fkeys-section">
-            <span class="field-label">PRESET REGISTERS</span>
+            <span class="field-label">QUICK PRESETS (F1–F4)</span>
             <div class="sample-chips">
-              <button type="button" class="chip-btn" data-username="torvalds">
-                <span class="fkey-tag">F1</span> torvalds
+              <button type="button" class="chip-btn" data-username="torvalds" data-fkey="F1">
+                <span class="fkey-tag">F1</span>
+                <span class="chip-name">torvalds</span>
               </button>
-              <button type="button" class="chip-btn" data-username="gaearon">
-                <span class="fkey-tag">F2</span> gaearon
+              <button type="button" class="chip-btn" data-username="gaearon" data-fkey="F2">
+                <span class="fkey-tag">F2</span>
+                <span class="chip-name">gaearon</span>
               </button>
-              <button type="button" class="chip-btn" data-username="sindresorhus">
-                <span class="fkey-tag">F3</span> sindresorhus
+              <button type="button" class="chip-btn" data-username="sindresorhus" data-fkey="F3">
+                <span class="fkey-tag">F3</span>
+                <span class="chip-name">sindresorhus</span>
               </button>
-              <button type="button" class="chip-btn" data-username="demo">
-                <span class="fkey-tag">F4</span> demo
+              <button type="button" class="chip-btn" data-username="demo" data-fkey="F4">
+                <span class="fkey-tag">F4</span>
+                <span class="chip-name">demo</span>
               </button>
             </div>
           </div>
         </div>
 
         <div id="action-bar" class="action-bar" hidden>
-          <span class="field-label">EXPORT RECEIPT</span>
+          <span class="field-label">RECEIPT ACTIONS</span>
           <div class="action-buttons">
             <button id="download-btn" type="button" class="btn btn-accent">
-              Download as Image
+              Download PNG
             </button>
             <button id="copy-text-btn" type="button" class="btn btn-secondary">
               Copy Text
@@ -95,7 +102,7 @@
         <div class="printer-chassis">
           <div class="printer-chassis-bar">
             <span>THERMAL FEED // 80MM</span>
-            <span>AUTO-CUT: ON</span>
+            <span class="printer-status-pill">AUTO-CUT</span>
           </div>
           <div class="printer-slot" aria-hidden="true">
             <div class="printer-slot-lip"></div>
@@ -103,8 +110,9 @@
         </div>
 
         <div id="printer-idle" class="printer-idle-stub">
-          <p class="idle-code">FEED STANDBY</p>
-          <p class="idle-hint">Enter a GitHub handle or press F1–F4 to print receipt.</p>
+          <div class="idle-badge">PAPER LOADED</div>
+          <p class="idle-code">AWAITING CUSTOMER HANDLE</p>
+          <p class="idle-hint">Enter any public GitHub username or press F1–F4 to issue a receipt.</p>
         </div>
 
         <div id="receipt-stage" class="receipt-stage" hidden>
@@ -116,8 +124,8 @@
     </main>
 
     <footer class="app-footer">
-      <span>Public GitHub API data &amp; petty static analysis.</span>
-      <span>MODEL DR-404</span>
+      <span>Public GitHub API data &amp; static habit analysis.</span>
+      <span>DEVRECEIPT DR-404</span>
     </footer>
   </div>
 

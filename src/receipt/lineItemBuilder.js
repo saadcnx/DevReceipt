@@ -34,12 +34,19 @@ function buildLanguageItem(repoStats) {
 export function buildLineItems(profileStats, repoStats, activityStats) {
   const items = [buildLanguageItem(repoStats)];
 
-  if (repoStats.abandonedCount >= 3) {
+  if (repoStats.topStarredRepo && repoStats.topStarredRepo.stars >= 50) {
     items.push({
-      qty: repoStats.abandonedCount,
-      name: `${repoStats.abandonedCount}x Unfinished Side Projects`,
-      remark: "Bought domains, wrote 3 commits, vanished",
-      amount: roundCents(clamp(repoStats.abandonedCount * 2.25, 4.5, 29.5))
+      qty: 1,
+      name: `1x '${truncateText(repoStats.topStarredRepo.name, 16)}' Maintenance`,
+      remark: `${formatCompactNumber(repoStats.topStarredRepo.stars)} stars carrying your whole resume`,
+      amount: roundCents(clamp(12 + Math.log10(repoStats.topStarredRepo.stars) * 4, 14, 34))
+    });
+  } else if (profileStats.publicRepos >= 20) {
+    items.push({
+      qty: profileStats.publicRepos,
+      name: `${profileStats.publicRepos}x Public Repo Clutter`,
+      remark: "Quantity-over-quality portfolio strategy",
+      amount: roundCents(clamp(profileStats.publicRepos * 0.35, 6.5, 22.0))
     });
   } else if (profileStats.publicRepos === 0) {
     items.push({
@@ -50,11 +57,27 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
     });
   }
 
-  if (repoStats.hasTestNamedRepo || repoStats.emptyDescCount >= 4) {
+  if (repoStats.abandonedCount >= 3) {
+    items.push({
+      qty: repoStats.abandonedCount,
+      name: `${repoStats.abandonedCount}x Unfinished Side Projects`,
+      remark: "Bought domains, wrote 3 commits, vanished",
+      amount: roundCents(clamp(repoStats.abandonedCount * 2.15, 5.5, 28.0))
+    });
+  }
+
+  if (repoStats.languageCount >= 6) {
+    items.push({
+      qty: repoStats.languageCount,
+      name: `${repoStats.languageCount}x Shiny Object Syndrome`,
+      remark: "Refuses to stick to one tech stack for 6 months",
+      amount: 12.60
+    });
+  } else if (repoStats.hasTestNamedRepo || repoStats.emptyDescCount >= 4) {
     items.push({
       qty: 1,
       name: "1x Lazy Naming & Docs Fee",
-      remark: "No descriptions, suspiciously named 'test' repos",
+      remark: `${repoStats.emptyDescCount} repos shipped with zero description`,
       amount: 7.75
     });
   }
@@ -72,8 +95,8 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
     items.push({
       qty: repoStats.totalOpenIssues,
       name: `${formatCompactNumber(repoStats.totalOpenIssues)}x Ignored Issue Tickets`,
-      remark: "Labeled 'good first issue' since 2022",
-      amount: roundCents(clamp(repoStats.totalOpenIssues * 0.18, 5.0, 24.0))
+      remark: "Labeled 'good first issue' and left to rot",
+      amount: roundCents(clamp(repoStats.totalOpenIssues * 0.16, 5.5, 24.0))
     });
   }
 
@@ -83,6 +106,13 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
       name: `${activityStats.lateNightEvents}x 2AM Production Pushes`,
       remark: "Sleep schedule traded for questionable hotfixes",
       amount: roundCents(activityStats.lateNightEvents * 3.5)
+    });
+  } else if (activityStats.watchEvents >= 5 && activityStats.pushEvents <= 2) {
+    items.push({
+      qty: activityStats.watchEvents,
+      name: `${activityStats.watchEvents}x Star-Only Browsing`,
+      remark: "Starring repos instead of writing your own code",
+      amount: 8.90
     });
   } else if (activityStats.weekendEvents >= 3) {
     items.push({
@@ -95,8 +125,15 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
     items.push({
       qty: 1,
       name: "1x Hibernation Dusting",
-      remark: "Zero recent public activity; private repo hermit",
+      remark: "Zero recent public events; private repo hermit",
       amount: 6.50
+    });
+  } else if (activityStats.pushEvents >= 3 && activityStats.prEvents === 0) {
+    items.push({
+      qty: activityStats.pushEvents,
+      name: "1x Direct-to-Main Cowboy Pass",
+      remark: `${activityStats.pushEvents} pushes, 0 pull requests. Pure anarchy`,
+      amount: 10.50
     });
   }
 
@@ -107,6 +144,13 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
       remark: "Too mysterious to write one sentence about yourself",
       amount: 4.20
     });
+  } else if (profileStats.bioLength > 95) {
+    items.push({
+      qty: 1,
+      name: "1x LinkedIn Bio Essay Tax",
+      remark: "Bio reads like a conference speaker intro",
+      amount: 5.80
+    });
   }
 
   if (profileStats.following > profileStats.followers * 2 && profileStats.following > 15) {
@@ -116,16 +160,16 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
       remark: `Following ${profileStats.following}, only ${profileStats.followers} follow back`,
       amount: 6.95
     });
-  }
-
-  if (repoStats.totalStars >= 500) {
+  } else if (profileStats.followers >= 1000) {
     items.push({
       qty: 1,
-      name: "1x Open Source Celebrity Ego",
-      remark: `${formatCompactNumber(repoStats.totalStars)} stars & drowning in feature requests`,
-      amount: 21.00
+      name: "1x Reply-Guy Magnet Field",
+      remark: `${formatCompactNumber(profileStats.followers)} followers watching every typo`,
+      amount: 15.25
     });
-  } else if (repoStats.zeroStarCount >= 5) {
+  }
+
+  if (repoStats.zeroStarCount >= 4 && items.length < 6) {
     items.push({
       qty: repoStats.zeroStarCount,
       name: `${repoStats.zeroStarCount}x Zero-Star Passion Repos`,
@@ -134,12 +178,21 @@ export function buildLineItems(profileStats, repoStats, activityStats) {
     });
   }
 
-  if (repoStats.hugeRepo && repoStats.hugeRepo.size > 50000) {
+  if (repoStats.hugeRepo && repoStats.hugeRepo.size > 50000 && items.length < 7) {
     items.push({
       qty: 1,
       name: "1x Committed Binary Freight",
       remark: `'${truncateText(repoStats.hugeRepo.name, 16)}' weighs ${Math.round(repoStats.hugeRepo.size / 1024)}MB`,
       amount: 13.45
+    });
+  }
+
+  if (items.length < 4) {
+    items.push({
+      qty: 1,
+      name: "1x Mandatory Boilerplate Fee",
+      remark: `${profileStats.accountYears}y on GitHub and still googling git rebase`,
+      amount: 6.25
     });
   }
 

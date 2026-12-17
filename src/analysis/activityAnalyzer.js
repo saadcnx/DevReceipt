@@ -5,6 +5,7 @@ export function analyzeActivity(events) {
   let prEvents = 0;
   let issueEvents = 0;
   let watchEvents = 0;
+  let deleteEvents = 0;
   let lateNightEvents = 0;
   let weekendEvents = 0;
   let totalPushCommits = 0;
@@ -12,13 +13,20 @@ export function analyzeActivity(events) {
   for (const event of list) {
     if (event.type === "PushEvent") {
       pushEvents += 1;
-      totalPushCommits += Number(event.payload?.size) || 1;
-    } else if (event.type === "PullRequestEvent") {
+      const commitCount =
+        Number(event.payload?.size) ||
+        Number(event.payload?.distinct_size) ||
+        (Array.isArray(event.payload?.commits) ? event.payload.commits.length : 0) ||
+        1;
+      totalPushCommits += commitCount;
+    } else if (event.type === "PullRequestEvent" || event.type === "PullRequestReviewEvent") {
       prEvents += 1;
     } else if (event.type === "IssuesEvent" || event.type === "IssueCommentEvent") {
       issueEvents += 1;
     } else if (event.type === "WatchEvent") {
       watchEvents += 1;
+    } else if (event.type === "DeleteEvent") {
+      deleteEvents += 1;
     }
 
     if (event.created_at) {
@@ -41,6 +49,7 @@ export function analyzeActivity(events) {
     prEvents,
     issueEvents,
     watchEvents,
+    deleteEvents,
     lateNightEvents,
     weekendEvents,
     avgCommitsPerPush: pushEvents > 0 ? Number((totalPushCommits / pushEvents).toFixed(1)) : 0

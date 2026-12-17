@@ -1,32 +1,37 @@
 :root {
-  --bg-counter: #ebe7de;
-  --bg-grid: rgba(17, 17, 17, 0.045);
+  --bg-counter: #f2efe9;
+  --bg-dot: rgba(24, 24, 27, 0.08);
 
-  --unit-surface: #f7f5f0;
-  --unit-panel: #e2ddd2;
-  --unit-border: #171717;
-  --unit-shadow: 3px 3px 0 #171717;
+  --unit-surface: #ffffff;
+  --unit-panel: #f6f4ef;
+  --unit-border: #d5cfc3;
+  --unit-border-strong: #1f2024;
+  --unit-shadow: 0 10px 28px rgba(24, 24, 27, 0.07), 0 2px 6px rgba(24, 24, 27, 0.04);
 
-  --lcd-bg: #1c241b;
-  --lcd-text: #a7f3a0;
-  --lcd-muted: #70a36b;
-  --lcd-error-bg: #2b1414;
-  --lcd-error-text: #ff9e96;
+  --lcd-bg: #141c16;
+  --lcd-text: #7ef29a;
+  --lcd-muted: #61a874;
+  --lcd-error-bg: #261416;
+  --lcd-error-text: #ff9c94;
 
-  --ink-dark: #141414;
-  --ink-muted: #525049;
+  --ink-dark: #18181b;
+  --ink-muted: #646159;
 
-  --btn-print-bg: #d9381e;
-  --btn-print-hover: #b82b15;
-  --btn-export-bg: #171717;
-  --btn-export-hover: #2f2f2f;
+  --btn-print-bg: #d9481f;
+  --btn-print-hover: #be3b17;
+  --btn-export-bg: #18181b;
+  --btn-export-hover: #2d2e33;
 
-  --paper-bg: #fcfaf2;
-  --ink-primary: #161616;
-  --ink-secondary: #4e4c45;
-  --ink-faded: #757268;
+  --paper-bg: #fffdf7;
+  --ink-primary: #18181b;
+  --ink-secondary: #524f47;
+  --ink-faded: #78746a;
   --stamp-red: #b91c1c;
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
 }

@@ -29,12 +29,19 @@ function buildMetaGrid(meta) {
 }
 
 function buildCustomerBox(customer) {
+  const showName =
+    customer.displayName &&
+    customer.displayName.toLowerCase() !== customer.username.toLowerCase();
+
   return createEl("div", { className: "receipt-customer-box" }, [
     createEl("div", { className: "receipt-customer-info" }, [
       createEl("div", {
         className: "receipt-customer-handle",
         text: `CUST: @${customer.username}`
       }),
+      showName
+        ? createEl("div", { className: "receipt-customer-name", text: customer.displayName })
+        : null,
       createEl("div", { className: "receipt-customer-rank", text: customer.rankTitle }),
       createEl("div", { className: "receipt-store-sub", text: customer.statsLine })
     ]),

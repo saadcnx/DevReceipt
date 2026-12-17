@@ -3,7 +3,7 @@ import { CASHIER_NAMES, CLOSING_REMARKS, PAYMENT_METHODS } from "../config/roast
 import { analyzeActivity } from "../analysis/activityAnalyzer.js";
 import { analyzeProfile } from "../analysis/profileAnalyzer.js";
 import { analyzeRepos } from "../analysis/repoAnalyzer.js";
-import { formatReceiptDate } from "../utils/formatters.js";
+import { formatCompactNumber, formatReceiptDate } from "../utils/formatters.js";
 import { hashString, pickFrom, roundCents } from "../utils/math.js";
 import { buildLineItems } from "./lineItemBuilder.js";
 
@@ -74,7 +74,7 @@ export function generateReceiptModel(devData) {
       displayName: profileStats.displayName,
       rankTitle: determineRankTitle(profileStats, repoStats),
       stampText: repoStats.totalOpenIssues > 20 ? "DEBT OVERDUE" : "VERIFIED DEV",
-      statsLine: `${profileStats.publicRepos} REPOS | ${repoStats.totalStars} STARS | ${profileStats.accountYears}Y`
+      statsLine: `${profileStats.publicRepos} REPOS | ${formatCompactNumber(repoStats.totalStars)} STARS | ${formatCompactNumber(profileStats.followers)} FOLLOWERS`
     },
     lineItems,
     summary: {

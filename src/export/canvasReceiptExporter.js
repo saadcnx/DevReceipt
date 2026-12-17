@@ -1,10 +1,10 @@
 import { generateBarcodePattern } from "../ui/barcodeRenderer.js";
-import { formatCurrency } from "../utils/formatters.js";
+import { formatCurrency, truncateText } from "../utils/formatters.js";
 
-const PAPER_BG = "#fcfaf2";
-const BG_BACKDROP = "#e5e0d5";
-const INK_PRIMARY = "#161616";
-const INK_SECONDARY = "#4a4a44";
+const PAPER_BG = "#fffdf7";
+const BG_BACKDROP = "#ebe7de";
+const INK_PRIMARY = "#18181b";
+const INK_SECONDARY = "#524f47";
 const STAMP_RED = "#b91c1c";
 const DISCOUNT_GREEN = "#166534";
 
@@ -45,7 +45,7 @@ function drawSerratedEdge(ctx, x, y, width, toothWidth, toothHeight, pointUp) {
 
 function drawDashedLine(ctx, x1, x2, y, doubleLine = false) {
   ctx.save();
-  ctx.strokeStyle = doubleLine ? "#5a574e" : "#8a8679";
+  ctx.strokeStyle = doubleLine ? "#45433c" : "#8a8679";
   ctx.lineWidth = 1.2;
   if (!doubleLine) {
     ctx.setLineDash([5, 4]);
@@ -65,7 +65,7 @@ function drawDashedLine(ctx, x1, x2, y, doubleLine = false) {
 }
 
 function buildDrawPlan(ctx, model, contentWidth) {
-  ctx.font = "13px 'Courier New', monospace";
+  ctx.font = "11.5px 'Courier New', monospace";
   const wrappedItems = model.lineItems.map((item) => {
     const remarkLines = wrapText(ctx, `-> ${item.remark}`, contentWidth - 18);
     return { item, remarkLines };
@@ -74,23 +74,27 @@ function buildDrawPlan(ctx, model, contentWidth) {
   ctx.font = "italic 12px 'Courier New', monospace";
   const quoteLines = wrapText(ctx, model.closingRemark, contentWidth - 12);
 
+  const showName =
+    model.customer.displayName &&
+    model.customer.displayName.toLowerCase() !== model.customer.username.toLowerCase();
+
   const itemBlockHeight = wrappedItems.reduce(
-    (sum, entry) => sum + 22 + entry.remarkLines.length * 16 + 8,
+    (sum, entry) => sum + 20 + entry.remarkLines.length * 15 + 8,
     0
   );
 
   const totalReceiptHeight =
-    115 + // store header
-    65 + // meta grid
-    66 + // customer box
-    34 + // items header
+    115 +
+    74 +
+    (showName ? 84 : 68) +
+    36 +
     itemBlockHeight +
-    96 + // summary
-    58 + // payment
+    102 +
+    56 +
     quoteLines.length * 16 +
-    95; // barcode & padding
+    (model.isDemo ? 115 : 95);
 
-  return { wrappedItems, quoteLines, totalReceiptHeight };
+  return { wrappedItems, quoteLines, showName, totalReceiptHeight };
 }
 
 function renderToCanvas(model) {
@@ -102,7 +106,7 @@ function renderToCanvas(model) {
 
   const measureCanvas = document.createElement("canvas");
   const mCtx = measureCanvas.getContext("2d");
-  const { wrappedItems, quoteLines, totalReceiptHeight } = buildDrawPlan(
+  const { wrappedItems, quoteLines, showName, totalReceiptHeight } = buildDrawPlan(
     mCtx,
     model,
     contentWidth
@@ -126,8 +130,8 @@ function renderToCanvas(model) {
   const bodyHeight = totalReceiptHeight - 16;
 
   ctx.save();
-  ctx.shadowColor = "rgba(20, 20, 20, 0.18)";
-  ctx.shadowBlur = 20;
+  ctx.shadowColor = "rgba(24, 24, 27, 0.16)";
+  ctx.shadowBlur = 22;
   ctx.shadowOffsetY = 8;
   ctx.fillStyle = PAPER_BG;
   ctx.fillRect(rx, ry, receiptWidth, bodyHeight);
@@ -160,7 +164,7 @@ function renderToCanvas(model) {
   y += 20;
 
   ctx.fillStyle = INK_PRIMARY;
-  ctx.font = "12px 'Courier New', monospace";
+  ctx.font = "11.5px 'Courier New', monospace";
   const midCol = left + contentWidth * 0.52;
   const metaPairs = [
     [`DATE: ${model.meta.dateStr}`, `TIME: ${model.meta.timeStr}`],
@@ -179,11 +183,18 @@ function renderToCanvas(model) {
   y += 22;
 
   ctx.textAlign = "left";
-  ctx.font = "bold 14px 'Courier New', monospace";
+  ctx.font = "bold 13.5px 'Courier New', monospace";
   ctx.fillStyle = INK_PRIMARY;
-  ctx.fillText(`CUST: @${model.customer.username}`, left, y);
+  ctx.fillText(`CUST: @${truncateText(model.customer.username, 22)}`, left, y);
   y += 16;
-  ctx.font = "11.5px 'Courier New', monospace";
+
+  if (showName) {
+    ctx.font = "11.5px 'Courier New', monospace";
+    ctx.fillText(truncateText(model.customer.displayName, 26), left, y);
+    y += 15;
+  }
+
+  ctx.font = "11px 'Courier New', monospace";
   ctx.fillStyle = INK_SECONDARY;
   ctx.fillText(model.customer.rankTitle, left, y);
   y += 15;
@@ -206,14 +217,14 @@ function renderToCanvas(model) {
   y += 20;
 
   ctx.fillStyle = INK_SECONDARY;
-  ctx.font = "bold 11.5px 'Courier New', monospace";
+  ctx.font = "bold 11px 'Courier New', monospace";
   ctx.textAlign = "left";
   ctx.fillText("QTY / DESCRIPTION", left, y);
   ctx.textAlign = "right";
   ctx.fillText("AMOUNT", right, y);
   y += 8;
 
-  ctx.strokeStyle = "#aba696";
+  ctx.strokeStyle = "#8c887b";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(left, y);
@@ -223,18 +234,18 @@ function renderToCanvas(model) {
 
   for (const { item, remarkLines } of wrappedItems) {
     ctx.fillStyle = INK_PRIMARY;
-    ctx.font = "bold 13px 'Courier New', monospace";
+    ctx.font = "bold 12.5px 'Courier New', monospace";
     ctx.textAlign = "left";
-    ctx.fillText(item.name, left, y);
+    ctx.fillText(truncateText(item.name, 33), left, y);
     ctx.textAlign = "right";
     ctx.fillText(formatCurrency(item.amount), right, y);
     y += 16;
 
     ctx.fillStyle = INK_SECONDARY;
-    ctx.font = "11.5px 'Courier New', monospace";
+    ctx.font = "11px 'Courier New', monospace";
     ctx.textAlign = "left";
     for (const line of remarkLines) {
-      ctx.fillText(line, left + 14, y);
+      ctx.fillText(line, left + 12, y);
       y += 15;
     }
     y += 8;
@@ -245,7 +256,7 @@ function renderToCanvas(model) {
 
   const drawSummaryRow = (label, value, color = INK_PRIMARY, bold = false) => {
     ctx.fillStyle = color;
-    ctx.font = `${bold ? "bold 15px" : "13px"} 'Courier New', monospace`;
+    ctx.font = `${bold ? "bold 14.5px" : "12.5px"} 'Courier New', monospace`;
     ctx.textAlign = "left";
     ctx.fillText(label, left, y);
     ctx.textAlign = "right";
@@ -264,7 +275,7 @@ function renderToCanvas(model) {
   y += 16;
 
   ctx.fillStyle = INK_SECONDARY;
-  ctx.font = "11.5px 'Courier New', monospace";
+  ctx.font = "11px 'Courier New', monospace";
   ctx.textAlign = "left";
   ctx.fillText(`PAID BY: ${model.paymentMethod}`, left, y);
   y += 15;
@@ -275,7 +286,7 @@ function renderToCanvas(model) {
   y += 18;
 
   ctx.fillStyle = INK_PRIMARY;
-  ctx.font = "italic 12px 'Courier New', monospace";
+  ctx.font = "italic 11.5px 'Courier New', monospace";
   ctx.textAlign = "center";
   for (const line of quoteLines) {
     ctx.fillText(line, center, y);
@@ -293,8 +304,15 @@ function renderToCanvas(model) {
   y += 50;
 
   ctx.fillStyle = INK_SECONDARY;
-  ctx.font = "11px 'Courier New', monospace";
+  ctx.font = "10.5px 'Courier New', monospace";
   ctx.fillText(model.barcodeValue, center, y);
+
+  if (model.isDemo) {
+    y += 18;
+    ctx.fillStyle = "#78746a";
+    ctx.font = "10px 'Courier New', monospace";
+    ctx.fillText("* OFFLINE DEMO PROFILE DATA *", center, y);
+  }
 
   return canvas;
 }
