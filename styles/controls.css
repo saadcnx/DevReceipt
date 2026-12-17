@@ -274,3 +274,62 @@
 .action-buttons .btn-secondary {
   flex: 1 1 120px;
 }
+
+.registers-panel {
+  background: var(--unit-surface);
+  border: 1px solid var(--unit-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--unit-shadow);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.register-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.register-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+
+.btn-tip {
+  padding: 0.4rem 0.65rem;
+  font-size: 0.72rem;
+}
+
+.self-roast-input {
+  flex: 1;
+  min-width: 160px;
+  border: 1.5px solid var(--unit-border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--unit-panel);
+  color: var(--ink-dark);
+  outline: none;
+}
+
+.self-roast-input:focus {
+  border-color: var(--ink-dark);
+  background: #ffffff;
+}
+
+.loyalty-display {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  padding: 0.3rem 0.6rem;
+  background: var(--unit-panel);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--unit-border);
+}

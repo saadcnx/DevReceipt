@@ -96,12 +96,20 @@
         createEl("span", { text: formatCurrency(value) })
       ]);
 
-    return createEl("section", { className: "receipt-summary" }, [
+    const rows = [
       row("SUBTOTAL", summary.subtotal),
-      row(summary.discount.label, summary.discount.amount, "is-discount"),
-      row(summary.taxLabel, summary.tax),
-      row("TOTAL DUE", summary.total, "is-total")
-    ]);
+      row(summary.discount.label, summary.discount.amount, "is-discount")
+    ];
+    for (const adj of summary.adjustments || []) {
+      rows.push(row(adj.label, adj.amount, adj.amount < 0 ? "is-discount" : ""));
+    }
+    rows.push(row(summary.taxLabel, summary.tax));
+    if (summary.tip) {
+      rows.push(row(summary.tip.label, summary.tip.amount, "is-tip"));
+    }
+    rows.push(row("TOTAL DUE", summary.total, "is-total"));
+
+    return createEl("section", { className: "receipt-summary" }, rows);
   }
 
   function buildFooter(model) {
@@ -135,9 +143,74 @@
     return createEl("footer", {}, nodes);
   }
 
+  function buildStamps(model) {
+    const { createEl } = ns.utils;
+    const stamps = [];
+
+    if (model.override?.active) {
+      stamps.push(
+        createEl("div", {
+          className: "receipt-stamp-override",
+          text: model.override.stampText
+        })
+      );
+    }
+    if (model.botCheck) {
+      stamps.push(
+        createEl("div", {
+          className: `receipt-stamp-bot ${model.botCheck.isBot ? "is-bot" : "is-human"}`,
+          text: model.botCheck.stampText
+        })
+      );
+    }
+    if (model.refund?.denied) {
+      stamps.push(
+        createEl("div", {
+          className: "receipt-stamp-refund",
+          text: `REFUND DENIED: ${model.refund.reason}`
+        })
+      );
+    }
+    if (model.roulette) {
+      stamps.push(
+        createEl("div", {
+          className: "receipt-stamp-roulette",
+          text: `ROULETTE: ${model.roulette.text}`
+        })
+      );
+    }
+
+    return stamps.length > 0
+      ? createEl("div", { className: "receipt-stamps-row" }, stamps)
+      : null;
+  }
+
+  function buildLoyaltyBadge(loyalty) {
+    if (!loyalty) return null;
+    const { createEl } = ns.utils;
+    return createEl("div", {
+      className: "receipt-loyalty-badge",
+      text: `VISIT #${loyalty.count} · ${loyalty.tier} · SURCHARGE $${loyalty.surcharge.toFixed(2)}`
+    });
+  }
+
   function renderReceipt(containerEl, receiptModel) {
     const { clearEl, createEl } = ns.utils;
     clearEl(containerEl);
+
+    containerEl.classList.remove(
+      "is-fresh",
+      "is-seasoned",
+      "is-aged",
+      "is-vintage",
+      "is-ancient"
+    );
+    if (receiptModel.ageClass) {
+      containerEl.classList.add(receiptModel.ageClass);
+    }
+
+    const loyaltyBadge = buildLoyaltyBadge(receiptModel.loyalty);
+    const stamps = buildStamps(receiptModel);
 
     containerEl.append(
       buildHeader(receiptModel),
@@ -145,6 +218,8 @@
       buildMetaGrid(receiptModel.meta),
       createEl("hr", { className: "receipt-divider" }),
       buildCustomerBox(receiptModel.customer),
+      loyaltyBadge,
+      stamps,
       createEl("hr", { className: "receipt-divider-double" }),
       buildLineItems(receiptModel.lineItems),
       createEl("hr", { className: "receipt-divider" }),

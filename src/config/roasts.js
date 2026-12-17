@@ -89,6 +89,30 @@
       "PLEASE TAKE YOUR UNCLOSED ISSUES WITH YOU.",
       "COME BACK WHEN YOUR CI PIPELINE TURNS GREEN.",
       "KEEP RECEIPT FOR FUTURE BLAME ANNOTATIONS."
+    ],
+    OVERRIDE_NAMES: [
+      "SOMEONE ELSE",
+      "THE MANAGER (OFF-SITE)",
+      "INTERN WITH A STAMP",
+      "LEGAL HAS APPROVED THIS",
+      "A GUY NAMED DAVE"
+    ],
+    ROULETTE_OUTCOMES: [
+      { id: "expired", label: "COUPON EXPIRED IN 2019", discount: 0 },
+      { id: "void", label: "COUPON VOID: TERMS APPLY", discount: 0 },
+      { id: "bogo", label: "BUY ONE GET ONE (NOTHING)", discount: 0 },
+      { id: "five-off", label: "COUPON: $5 OFF (CONDITIONS APPLY)", discount: -5.0 },
+      { id: "ten-pct", label: "COUPON: 10% OFF (FINE PRINT)", discount: -2.5 },
+      { id: "free-refill", label: "FREE REFILL ON YOUR OWN STACK", discount: 0 },
+      { id: "jackpot", label: "JACKPOT: $3 OFF (VERIFIED HUMAN)", discount: -3.0 }
+    ],
+    REFUND_REASONS: [
+      "POLICY #404: RECEIPT NOT FOUND IN SYSTEM",
+      "YOU PUSHED TO MAIN. NO TAKEBACKS.",
+      "REFUNDS ONLY ON MERGED PRs WITH TESTS",
+      "MANAGER SAYS THE STARS ARE NON-REFUNDABLE",
+      "PLEASE REFER TO THE FINE PRINT ON LINE 1",
+      "YOUR COMMITS ARE FINAL SALE"
     ]
   });
 })(window);

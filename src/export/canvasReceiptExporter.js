@@ -78,6 +78,14 @@
       model.customer.displayName &&
       model.customer.displayName.toLowerCase() !== model.customer.username.toLowerCase();
     const hasSignature = Boolean(model.customer.personalSignature);
+    const adjustments = model.summary.adjustments || [];
+    const extraSummaryRows = adjustments.length + (model.summary.tip ? 1 : 0);
+
+    const stampLines = [];
+    if (model.override?.active) stampLines.push(model.override.stampText);
+    if (model.botCheck) stampLines.push(model.botCheck.stampText);
+    if (model.refund?.denied) stampLines.push(`REFUND DENIED: ${model.refund.reason}`);
+    if (model.roulette) stampLines.push(`ROULETTE: ${model.roulette.text}`);
 
     const itemBlockHeight = wrappedItems.reduce(
       (sum, entry) => sum + 20 + entry.remarkLines.length * 15 + 8,
@@ -89,14 +97,16 @@
       74 +
       (showName ? 84 : 68) +
       (hasSignature ? 34 : 0) +
+      stampLines.length * 20 +
       36 +
       itemBlockHeight +
       102 +
+      extraSummaryRows * 18 +
       56 +
       quoteLines.length * 16 +
       (model.isDemo ? 115 : 95);
 
-    return { wrappedItems, quoteLines, showName, hasSignature, totalReceiptHeight };
+    return { wrappedItems, quoteLines, showName, hasSignature, stampLines, extraSummaryRows, totalReceiptHeight };
   }
 
   function renderToCanvas(model) {
@@ -111,7 +121,7 @@
 
     const measureCanvas = document.createElement("canvas");
     const mCtx = measureCanvas.getContext("2d");
-    const { wrappedItems, quoteLines, showName, hasSignature, totalReceiptHeight } = buildDrawPlan(
+    const { wrappedItems, quoteLines, showName, hasSignature, stampLines, extraSummaryRows, totalReceiptHeight } = buildDrawPlan(
       mCtx,
       model,
       contentWidth
@@ -224,6 +234,19 @@
       ctx.fillText(truncateText(`> ${model.customer.personalSignature}`, 46), left, y);
     }
 
+    for (const line of stampLines) {
+      y += 16;
+      const text = truncateText(line, 44);
+      ctx.font = "bold 9px 'Courier New', monospace";
+      ctx.textAlign = "center";
+      const textWidth = ctx.measureText(text).width;
+      ctx.strokeStyle = STAMP_RED;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(center - textWidth / 2 - 6, y - 10, textWidth + 12, 16);
+      ctx.fillStyle = STAMP_RED;
+      ctx.fillText(text, center, y + 2);
+    }
+
     y += 16;
     drawDashedLine(ctx, left, right, y, true);
     y += 20;
@@ -278,7 +301,13 @@
 
     drawSummaryRow("SUBTOTAL", model.summary.subtotal);
     drawSummaryRow(model.summary.discount.label, model.summary.discount.amount, DISCOUNT_GREEN);
+    for (const adj of model.summary.adjustments || []) {
+      drawSummaryRow(adj.label, adj.amount, adj.amount < 0 ? DISCOUNT_GREEN : INK_PRIMARY);
+    }
     drawSummaryRow(model.summary.taxLabel, model.summary.tax);
+    if (model.summary.tip) {
+      drawSummaryRow(model.summary.tip.label, model.summary.tip.amount, INK_SECONDARY);
+    }
     drawDashedLine(ctx, left, right, y - 8);
     y += 8;
     drawSummaryRow("TOTAL DUE", model.summary.total, INK_PRIMARY, true);

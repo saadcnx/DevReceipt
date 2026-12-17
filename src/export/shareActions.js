@@ -21,9 +21,20 @@
     lines.push(divider);
     lines.push(padLine("SUBTOTAL", formatCurrency(model.summary.subtotal), 42));
     lines.push(padLine(model.summary.discount.label, formatCurrency(model.summary.discount.amount), 42));
+    for (const adj of model.summary.adjustments || []) {
+      lines.push(padLine(adj.label, formatCurrency(adj.amount), 42));
+    }
     lines.push(padLine(model.summary.taxLabel, formatCurrency(model.summary.tax), 42));
+    if (model.summary.tip) {
+      lines.push(padLine(model.summary.tip.label, formatCurrency(model.summary.tip.amount), 42));
+    }
     lines.push(padLine("TOTAL DUE", formatCurrency(model.summary.total), 42));
     lines.push(divider);
+    if (model.override?.active) lines.push(`[${model.override.stampText}]`);
+    if (model.botCheck) lines.push(`[${model.botCheck.stampText}]`);
+    if (model.refund?.denied) lines.push(`[REFUND DENIED: ${model.refund.reason}]`);
+    if (model.roulette) lines.push(`[ROULETTE: ${model.roulette.text}]`);
+    if (model.loyalty) lines.push(`[LOYALTY: VISIT #${model.loyalty.count} ${model.loyalty.tier}]`);
     lines.push(`PAID BY: ${model.paymentMethod}`);
     lines.push(model.closingRemark);
 

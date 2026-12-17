@@ -157,6 +157,25 @@
   }
 }
 
+.receipt-paper.is-seasoned {
+  background-color: #fdf8e8;
+}
+
+.receipt-paper.is-aged {
+  background-color: #faf3d9;
+  box-shadow: 0 18px 36px rgba(24, 24, 27, 0.13), inset 0 0 40px rgba(180, 150, 80, 0.08);
+}
+
+.receipt-paper.is-vintage {
+  background-color: #f7edc9;
+  box-shadow: 0 18px 36px rgba(24, 24, 27, 0.13), inset 0 0 60px rgba(160, 130, 60, 0.12);
+}
+
+.receipt-paper.is-ancient {
+  background-color: #f2e6b8;
+  box-shadow: 0 18px 36px rgba(24, 24, 27, 0.13), inset 0 0 80px rgba(140, 110, 40, 0.18);
+}
+
 .receipt-paper::after {
   content: "";
   position: absolute;
@@ -252,6 +271,63 @@
   padding: 3px 6px;
   border-left: 2px solid var(--stamp-red);
   background: rgba(185, 28, 28, 0.06);
+}
+
+.receipt-loyalty-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--ink-dark);
+  color: var(--paper-bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.receipt-stamps-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.receipt-stamp-override,
+.receipt-stamp-bot,
+.receipt-stamp-refund,
+.receipt-stamp-roulette {
+  border: 2px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.receipt-stamp-bot.is-human {
+  border-color: #166534;
+  color: #166534;
+  transform: rotate(2deg);
+}
+
+.receipt-stamp-refund {
+  transform: rotate(1deg);
+  background: rgba(185, 28, 28, 0.06);
+}
+
+.receipt-stamp-roulette {
+  transform: rotate(-1deg);
+  border-color: #646159;
+  color: #646159;
+}
+
+.receipt-summary-row.is-tip {
+  color: var(--ink-secondary);
+  font-style: italic;
 }
 
 .receipt-stamp {

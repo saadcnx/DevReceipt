@@ -96,6 +96,34 @@
             </button>
           </div>
         </div>
+
+        <div id="registers-panel" class="registers-panel" hidden>
+          <span class="field-label">REGISTER CONTROLS</span>
+          <div class="register-row">
+            <span class="register-label">TIP:</span>
+            <button type="button" class="btn btn-tip" data-tip="0.15">15%</button>
+            <button type="button" class="btn btn-tip" data-tip="0.20">20%</button>
+            <button type="button" class="btn btn-tip" data-tip="0.25">25%</button>
+            <button type="button" class="btn btn-tip" data-tip="0">YOU'RE BROKE</button>
+          </div>
+          <div class="register-row">
+            <button id="override-btn" type="button" class="btn btn-secondary">Manager Override</button>
+            <button id="roulette-btn" type="button" class="btn btn-secondary">Coupon Roulette</button>
+            <button id="refund-btn" type="button" class="btn btn-secondary">Request Refund</button>
+            <button id="speak-btn" type="button" class="btn btn-secondary">Read Aloud</button>
+          </div>
+          <div class="register-row">
+            <input
+              id="self-roast-input"
+              type="text"
+              class="self-roast-input"
+              placeholder="Confess something embarrassing..."
+              maxlength="80"
+            />
+            <button id="self-roast-btn" type="button" class="btn btn-accent">Add Confession</button>
+          </div>
+          <div id="loyalty-display" class="loyalty-display" hidden></div>
+        </div>
       </section>
 
       <section class="printer-column" aria-label="Thermal receipt printer">
@@ -140,6 +168,7 @@
   <script defer src="src/analysis/profileAnalyzer.js"></script>
   <script defer src="src/analysis/repoAnalyzer.js"></script>
   <script defer src="src/analysis/activityAnalyzer.js"></script>
+  <script defer src="src/analysis/botDetector.js"></script>
   <script defer src="src/analysis/personalizationEngine.js"></script>
   <script defer src="src/receipt/lineItemBuilder.js"></script>
   <script defer src="src/receipt/roastEngine.js"></script>
