@@ -1,0 +1,54 @@
+@media (max-width: 600px) {
+  .page-shell {
+    padding: 20px 12px 40px;
+  }
+
+  .site-header {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .brand-title {
+    font-size: 1.4rem;
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+
+  .main-card {
+    padding: 24px 16px 34px;
+    min-height: 440px;
+    gap: 22px;
+  }
+
+  .input-row {
+    flex-wrap: wrap;
+  }
+
+  .input-prefix {
+    margin-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  .username-input {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  #generate-btn {
+    width: 100%;
+  }
+
+  .receipt-paper {
+    padding: 24px 16px 30px;
+    font-size: 12px;
+  }
+
+  .receipt-actions {
+    width: 100%;
+  }
+
+  .receipt-actions .btn {
+    flex: 1 1 100%;
+  }
+}

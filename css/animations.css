@@ -1,0 +1,40 @@
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes receipt-print {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+    clip-path: inset(0 0 100% 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 -16px 0);
+  }
+}
+
+.loader-spinner {
+  animation: spin 0.75s linear infinite;
+}
+
+.receipt-paper.is-printing {
+  animation: receipt-print 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-spinner,
+  .receipt-paper.is-printing {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
