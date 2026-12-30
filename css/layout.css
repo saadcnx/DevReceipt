@@ -38,8 +38,14 @@
   line-height: 1;
 }
 
+.brand-logo {
+  height: 1.75rem;
+  width: auto;
+  display: block;
+}
+
 .brand-logo-svg {
-  height: 22px;
+  height: 1.75rem;
   width: auto;
   display: block;
 }
@@ -200,32 +206,9 @@
 
 .loader {
   width: 100%;
-  padding: 20px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.loader-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.loader-rule {
-  width: 22px;
-  height: 1px;
-  background-color: var(--accent-red);
-}
-
-.loader-text {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-secondary);
 }
 
 .skeleton-stack {

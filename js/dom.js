@@ -7,7 +7,6 @@ export function getDomRefs() {
     clearBtn: document.getElementById("clear-btn"),
     errorBox: document.getElementById("error-box"),
     loader: document.getElementById("loader"),
-    loaderText: document.getElementById("loader-text"),
     receiptStage: document.getElementById("receipt-stage"),
     receiptPaper: document.getElementById("receipt-paper"),
     emptyState: document.getElementById("empty-state")

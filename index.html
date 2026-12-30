@@ -19,7 +19,13 @@
       <h1 class="brand-title">DevReceipt</h1>
       <span class="brand-pipe" aria-hidden="true">|</span>
       <a class="brand-logo-link" href="https://zerocommit.dev" target="_blank" rel="noopener noreferrer" aria-label="ZeroCommit">
-        <svg class="brand-logo-svg" viewBox="0 0 124 22" width="124" height="22" role="img" aria-label="ZeroCommit">
+        <img
+          id="brand-logo-img"
+          class="brand-logo"
+          src="https://earlybird.zerocommit.dev/zerocommit.svg"
+          alt=""
+        >
+        <svg id="brand-logo-fallback" class="brand-logo-svg" viewBox="0 0 124 22" width="124" height="22" role="img" aria-label="ZeroCommit" hidden>
           <circle cx="10" cy="11" r="6" fill="none" stroke="#ffffff" stroke-width="1.8" />
           <line x1="6" y1="15" x2="14" y2="7" stroke="#ffffff" stroke-width="1.8" />
           <text x="23" y="15.5" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="0.09em">ZEROCOMMIT</text>
@@ -68,11 +74,7 @@
 
         <div id="error-box" class="error-box" role="alert" aria-live="assertive" hidden></div>
 
-        <div id="loader" class="loader" role="status" aria-live="polite" hidden>
-          <div class="loader-meta">
-            <span class="loader-rule" aria-hidden="true"></span>
-            <span id="loader-text" class="loader-text">Fetching public profile...</span>
-          </div>
+        <div id="loader" class="loader" role="status" aria-label="Loading receipt" aria-live="polite" hidden>
           <div class="skeleton-stack" aria-hidden="true">
             <span class="skeleton-line skeleton-line--short"></span>
             <span class="skeleton-line"></span>
@@ -83,10 +85,8 @@
       </section>
 
       <section id="receipt-stage" class="receipt-stage" aria-live="polite" hidden>
-        <div class="printer-housing" aria-hidden="true">
-          <div class="printer-slot"></div>
-        </div>
         <div class="receipt-feed">
+          <div class="printer-slot" aria-hidden="true"></div>
           <article id="receipt-paper" class="receipt-paper" aria-label="Generated GitHub roast receipt"></article>
         </div>
 

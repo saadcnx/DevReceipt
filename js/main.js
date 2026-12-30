@@ -63,7 +63,24 @@ async function handleSubmit(event, dom) {
   }
 }
 
+function initLogo() {
+  const img = document.getElementById("brand-logo-img");
+  const fallback = document.getElementById("brand-logo-fallback");
+  if (!img || !fallback) return;
+
+  const useFallback = () => {
+    img.hidden = true;
+    fallback.hidden = false;
+  };
+
+  img.addEventListener("error", useFallback, { once: true });
+  if (img.complete && img.naturalWidth === 0) {
+    useFallback();
+  }
+}
+
 function init() {
+  initLogo();
   const dom = getDomRefs();
 
   dom.form.addEventListener("submit", (event) => handleSubmit(event, dom));
