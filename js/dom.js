@@ -12,6 +12,17 @@ export const elements = {
   paper: byId("paper"),
   receipt: byId("receipt"),
   download: byId("download"),
+  examples: byId("examples"),
+  profile: byId("profile"),
+  avatar: byId("avatar"),
+  name: byId("name"),
+  handle: byId("handle"),
+  verdict: byId("verdict"),
+  damage: byId("damage"),
+  tileRepos: byId("tile-repos"),
+  tileStars: byId("tile-stars"),
+  tileFollowers: byId("tile-followers"),
+  offence: byId("offence"),
 };
 
 function createRow({ type, text, value }) {

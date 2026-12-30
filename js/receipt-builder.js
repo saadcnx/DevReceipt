@@ -49,5 +49,15 @@ export function buildReceipt(profile) {
     rows.push(row("center", `* from ${stats.sampleSize} latest-pushed repos`));
   }
 
-  return { login, rows };
+  const summary = {
+    login,
+    name: profile.user.name ?? login,
+    avatar: profile.user.avatar_url,
+    stats,
+    total,
+    verdict: verdict.label,
+    worst: [...roasts].sort((a, b) => b.fee - a.fee)[0],
+  };
+
+  return { login, rows, summary };
 }

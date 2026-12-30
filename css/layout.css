@@ -22,7 +22,11 @@
 }
 
 .card {
-  width: min(36rem, 100% - 2rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-lg);
+  width: min(64rem, 100% - 2rem);
   min-height: 32rem;
   margin: 0 auto var(--space-lg);
   padding: var(--space-lg);

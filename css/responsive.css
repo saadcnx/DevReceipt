@@ -1,4 +1,13 @@
+@media (max-width: 800px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 480px) {
+  .headline {
+    font-size: 1.4rem;
+  }
   .card {
     padding: var(--space-md);
   }

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/receipt.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -26,25 +27,62 @@
   </header>
 
   <main class="card">
-    <form id="form" class="form" novalidate>
-      <label for="username">GitHub username</label>
-      <div class="form-row">
-        <input id="username" name="username" type="text" placeholder="octocat"
-          autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error">
-        <button id="submit" class="button" type="submit">Print receipt</button>
-      </div>
-    </form>
+    <div class="intro">
+      <h2 class="headline">How <mark>cooked</mark> is your GitHub?</h2>
+      <p class="tagline">Real stats in. Itemized emotional damage out.</p>
 
-    <p id="error" class="error" role="alert" hidden></p>
-    <p id="status" class="status" role="status"></p>
+      <form id="form" class="form" novalidate>
+        <label for="username">GitHub username</label>
+        <div class="form-row">
+          <input id="username" name="username" type="text" placeholder="octocat"
+            autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error">
+          <button id="submit" class="button" type="submit">Print receipt</button>
+        </div>
+      </form>
 
-    <section id="result" class="result" aria-label="Your receipt" hidden>
-      <div class="printer-slot" aria-hidden="true"></div>
-      <div id="paper" class="paper">
-        <article id="receipt" class="receipt" tabindex="-1"></article>
+      <div id="examples" class="examples">
+        <span>Or roast:</span>
+        <button class="chip" type="button" data-username="torvalds">torvalds</button>
+        <button class="chip" type="button" data-username="gaearon">gaearon</button>
+        <button class="chip" type="button" data-username="octocat">octocat</button>
       </div>
-      <button id="download" class="button" type="button">Download Receipt</button>
-    </section>
+
+      <p id="error" class="error" role="alert" hidden></p>
+      <p id="status" class="status" role="status"></p>
+
+      <section id="profile" class="profile" aria-label="Damage report" hidden>
+        <div class="profile-head">
+          <img id="avatar" class="avatar" alt="" width="64" height="64">
+          <div>
+            <p id="name" class="profile-name"></p>
+            <p id="handle"></p>
+          </div>
+        </div>
+        <label class="meter-label" for="damage">Damage meter: <strong id="verdict"></strong></label>
+        <meter id="damage" class="meter" min="0"></meter>
+        <dl class="tiles">
+          <div><dt>Repos</dt><dd id="tile-repos"></dd></div>
+          <div><dt>Stars</dt><dd id="tile-stars"></dd></div>
+          <div><dt>Followers</dt><dd id="tile-followers"></dd></div>
+        </dl>
+        <p id="offence" class="offence"></p>
+      </section>
+    </div>
+
+    <div class="counter">
+      <div class="printer" aria-hidden="true">
+        <span class="led"></span>
+        <span class="printer-name">SHAME-O-MATIC 3000</span>
+        <span class="slot"></span>
+      </div>
+      <p class="empty">Your receipt prints here.<br>Brace yourself.</p>
+      <section id="result" class="result" aria-label="Your receipt" hidden>
+        <div id="paper" class="paper">
+          <article id="receipt" class="receipt" tabindex="-1"></article>
+        </div>
+        <button id="download" class="button" type="button">Download Receipt</button>
+      </section>
+    </div>
   </main>
 </body>
 </html>

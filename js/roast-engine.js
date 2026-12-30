@@ -123,6 +123,8 @@ const RULES = [
   { name: "BLANK BIO", fee: 1.01, rule: roastBio },
 ];
 
+export const MAX_DAMAGE = RULES.reduce((sum, { fee }) => sum + fee, 0);
+
 export function getRoasts(stats) {
   return RULES.map(({ name, fee, rule }) => ({ name, fee, text: rule(stats) }))
     .filter((roast) => roast.text);

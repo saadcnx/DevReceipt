@@ -5,6 +5,8 @@
   --color-ink: #161616;
   --color-muted: #5c5c5c;
   --color-error: #b00020;
+  --color-accent: #ffd60a;
+  --color-counter: #f0eee8;
   --color-stamp: #c62828;
   --font-ui: "Space Grotesk", system-ui, sans-serif;
   --font-receipt: "Space Mono", "Courier New", monospace;
