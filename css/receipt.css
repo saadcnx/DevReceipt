@@ -5,6 +5,16 @@
   gap: var(--space-lg);
 }
 
+.printer-slot {
+  width: min(24rem, 100%);
+  height: 0.75rem;
+  margin-bottom: calc(-1 * var(--space-lg) - 0.25rem);
+  border-radius: 1rem;
+  background: var(--color-ink);
+  position: relative;
+  z-index: 1;
+}
+
 .paper {
   width: min(22rem, 100%);
   filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.2));
@@ -15,7 +25,7 @@
   padding: var(--space-lg) var(--space-md);
   background: var(--color-paper);
   font-family: var(--font-receipt);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 
@@ -34,23 +44,45 @@
 
 .row-title {
   text-align: center;
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 700;
 }
 
-.row-center,
-.row-total {
+.row-center {
   text-align: center;
 }
 
-.row-item {
+.row-item,
+.row-total {
   display: flex;
   justify-content: space-between;
   gap: var(--space-md);
 }
 
 .row-roast {
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+}
+
+.row-stamp {
+  width: fit-content;
+  margin: var(--space-lg) auto;
+  padding: var(--space-sm) var(--space-md);
+  border: 4px double var(--color-stamp);
+  color: var(--color-stamp);
+  font-family: var(--font-display);
+  text-align: center;
+  rotate: -6deg;
+}
+
+.row-barcode {
+  display: flex;
+  height: 3rem;
+  margin-top: var(--space-md);
+}
+
+.row-barcode span:nth-child(odd) {
+  background: var(--color-ink);
 }
 
 .row-total {

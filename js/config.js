@@ -19,6 +19,14 @@ export const THRESHOLDS = {
   veteranYears: 10,
 };
 
+// Checked top to bottom, so keep the highest minimum first
+export const VERDICTS = [
+  { min: 25, label: "TOTAL DISASTER" },
+  { min: 12, label: "NEEDS A PATCH" },
+  { min: 0.01, label: "MOSTLY HARMLESS" },
+  { min: 0, label: "SUS. TOO CLEAN" },
+];
+
 export const LANGUAGE_ROASTS = {
   JavaScript: "JavaScript. [object Object] energy.",
   TypeScript: "TypeScript. You need a compiler to trust yourself.",

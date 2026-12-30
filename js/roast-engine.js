@@ -111,18 +111,19 @@ function roastBio({ hasBio }) {
 }
 
 const RULES = [
-  roastRepos,
-  roastStars,
-  roastFollowers,
-  roastFollowing,
-  roastLanguage,
-  roastLastPush,
-  roastAge,
-  roastForks,
-  roastArchived,
-  roastBio,
+  { name: "REPO INVENTORY", fee: 4.04, rule: roastRepos },
+  { name: "STAR AUDIT", fee: 6.66, rule: roastStars },
+  { name: "FAN CLUB DUES", fee: 3.5, rule: roastFollowers },
+  { name: "FOLLOW HABIT", fee: 2.25, rule: roastFollowing },
+  { name: "LANGUAGE TAX", fee: 4.2, rule: roastLanguage },
+  { name: "PUSH SCHEDULE", fee: 5, rule: roastLastPush },
+  { name: "AGE CHECK", fee: 1.99, rule: roastAge },
+  { name: "FORK HANDLING", fee: 3.33, rule: roastForks },
+  { name: "GRAVEYARD PLOT", fee: 2.5, rule: roastArchived },
+  { name: "BLANK BIO", fee: 1.01, rule: roastBio },
 ];
 
 export function getRoasts(stats) {
-  return RULES.map((rule) => rule(stats)).filter(Boolean);
+  return RULES.map(({ name, fee, rule }) => ({ name, fee, text: rule(stats) }))
+    .filter((roast) => roast.text);
 }

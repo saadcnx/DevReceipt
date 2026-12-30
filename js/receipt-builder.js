@@ -1,4 +1,5 @@
-import { formatDate, formatNumber, plural } from "./formatter.js";
+import { VERDICTS } from "./config.js";
+import { formatDate, formatNumber, formatPrice, plural } from "./formatter.js";
 import { getRoasts, getStats } from "./roast-engine.js";
 
 const row = (type, text, value) => ({ type, text, value });
@@ -8,13 +9,22 @@ const item = (label, value) => row("item", label, String(value));
 export function buildReceipt(profile) {
   const stats = getStats(profile);
   const roasts = getRoasts(stats);
+  const total = roasts.reduce((sum, roast) => sum + roast.fee, 0);
+  const verdict = VERDICTS.find(({ min }) => total >= min);
   const { login } = profile.user;
   const sample = stats.isPartial ? "*" : "";
 
+  const roastRows = roasts.flatMap(({ name, fee, text }) => [
+    item(name, formatPrice(fee)),
+    row("roast", text),
+  ]);
+
   const rows = [
     row("title", "DEVRECEIPT"),
+    row("center", "THE OPEN SOURCE OF SHAME"),
     row("center", formatDate(new Date())),
     row("center", `Customer: @${login}`),
+    row("center", "Cashier: git blame"),
     divider(),
     item("Public repos", formatNumber(stats.repos)),
     item(`Stars earned${sample}`, formatNumber(stats.stars)),
@@ -27,11 +37,12 @@ export function buildReceipt(profile) {
     item(`Archived repos${sample}`, stats.archived),
     item("Bio", stats.hasBio ? "Present" : "Empty"),
     divider(),
-    ...(roasts.length ? roasts : ["No rule fired. Annoyingly well-adjusted."])
-      .map((roast) => row("roast", `> ${roast}`)),
+    ...(roastRows.length ? roastRows : [row("roast", "No rule fired. Annoyingly well-adjusted.")]),
     divider(),
-    row("total", `TOTAL: ${plural(roasts.length, "roast")}`),
+    row("total", "TOTAL DAMAGE", formatPrice(total)),
+    row("stamp", verdict.label),
     row("center", "No refunds. Thanks for committing."),
+    row("barcode", login),
   ];
 
   if (stats.isPartial) {

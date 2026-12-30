@@ -2,6 +2,10 @@ export function formatNumber(value) {
   return value.toLocaleString("en-US");
 }
 
+export function formatPrice(amount) {
+  return `$${amount.toFixed(2)}`;
+}
+
 export function plural(count, word) {
   return `${formatNumber(count)} ${word}${count === 1 ? "" : "s"}`;
 }

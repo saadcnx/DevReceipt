@@ -1,21 +1,38 @@
 .is-printing {
-  animation: print-in 1.2s steps(24, end) both;
+  animation: print-in 2s steps(40, end) both;
+}
+
+.is-printing .row-stamp {
+  animation: stamp-slam 0.3s 2.1s ease-in both;
 }
 
 @keyframes print-in {
   from {
-    clip-path: inset(-1rem -1rem 100% -1rem);
-    transform: translateY(-1rem);
+    clip-path: inset(100% -1rem -2rem -1rem);
+    transform: translateY(-100%);
   }
 
   to {
-    clip-path: inset(-1rem -1rem -1rem -1rem);
+    clip-path: inset(0 -1rem -2rem -1rem);
     transform: translateY(0);
   }
 }
 
+@keyframes stamp-slam {
+  from {
+    opacity: 0;
+    scale: 2.5;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .is-printing {
+  .is-printing,
+  .is-printing .row-stamp {
     animation: none;
   }
 }

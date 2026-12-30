@@ -1,3 +1,5 @@
+import { getBars } from "./barcode.js";
+
 const byId = (id) => document.getElementById(id);
 
 export const elements = {
@@ -17,7 +19,14 @@ function createRow({ type, text, value }) {
   node.className = `row-${type}`;
   if (type === "divider") {
     node.setAttribute("aria-hidden", "true");
-  } else if (type === "item") {
+  } else if (type === "barcode") {
+    node.setAttribute("aria-hidden", "true");
+    node.append(...getBars(text).map((width) => {
+      const bar = document.createElement("span");
+      bar.style.flexGrow = width;
+      return bar;
+    }));
+  } else if (value !== undefined) {
     for (const content of [text, value]) {
       const span = document.createElement("span");
       span.textContent = content;

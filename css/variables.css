@@ -5,8 +5,10 @@
   --color-ink: #161616;
   --color-muted: #5c5c5c;
   --color-error: #b00020;
-  --font-ui: system-ui, "Segoe UI", sans-serif;
-  --font-receipt: "Courier New", Courier, monospace;
+  --color-stamp: #c62828;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+  --font-receipt: "Space Mono", "Courier New", monospace;
+  --font-display: "Rubik Mono One", Impact, sans-serif;
   --space-sm: 0.5rem;
   --space-md: 1rem;
   --space-lg: 2rem;

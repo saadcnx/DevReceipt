@@ -1,20 +1,30 @@
+import { getBars } from "./barcode.js";
+
 const WIDTH = 380;
 const PADDING = 24;
 const SCALE = 2;
 const TOOTH = 8;
 const LINE_HEIGHT = 20;
 const DIVIDER_HEIGHT = 28;
-const FONT_SIZE = 14;
+const BARCODE_HEIGHT = 48;
+const STAMP_HEIGHT = 96;
+const STAMP_BOX_HEIGHT = 40;
+const STAMP_ANGLE = (-6 * Math.PI) / 180;
+const FONT_SIZE = 13;
 const TITLE_SIZE = 24;
+const STAMP_SIZE = 16;
 const DASH = [6, 4];
 
 const styles = getComputedStyle(document.documentElement);
 const cssValue = (name) => styles.getPropertyValue(name).trim();
 
 function getFont({ type }) {
-  const size = type === "title" ? TITLE_SIZE : FONT_SIZE;
-  const weight = type === "title" || type === "total" ? "bold" : "normal";
-  return `${weight} ${size}px ${cssValue("--font-receipt")}`;
+  if (type === "title" || type === "stamp") {
+    const size = type === "title" ? TITLE_SIZE : STAMP_SIZE;
+    return `${size}px ${cssValue("--font-display")}`;
+  }
+  const weight = type === "total" ? "bold" : "normal";
+  return `${weight} ${FONT_SIZE}px ${cssValue("--font-receipt")}`;
 }
 
 function wrapText(context, text) {
@@ -33,14 +43,17 @@ function wrapText(context, text) {
 }
 
 function layoutRows(context, rows) {
+  const fixedHeights = { divider: DIVIDER_HEIGHT, barcode: BARCODE_HEIGHT, stamp: STAMP_HEIGHT };
   return rows.map((row) => {
-    if (row.type === "divider") {
-      return { ...row, height: DIVIDER_HEIGHT };
+    if (row.type in fixedHeights) {
+      return { ...row, height: fixedHeights[row.type] };
     }
     context.font = getFont(row);
-    const lines = row.type === "item" ? [row.text] : wrapText(context, row.text);
+    const lines = row.value === undefined ? wrapText(context, row.text) : [row.text];
     const lineHeight = row.type === "title" ? TITLE_SIZE + TOOTH : LINE_HEIGHT;
-    return { ...row, lines, lineHeight, height: lines.length * lineHeight };
+    // Extra space after a roast separates it from the next charge
+    const gap = row.type === "roast" ? TOOTH : 0;
+    return { ...row, lines, lineHeight, height: lines.length * lineHeight + gap };
   });
 }
 
@@ -59,30 +72,78 @@ function drawPaper(context, height) {
   context.fill();
 }
 
-function drawRow(context, row, top) {
-  if (row.type === "divider") {
-    const middle = top + row.height / 2;
-    context.setLineDash(DASH);
-    context.beginPath();
-    context.moveTo(PADDING, middle);
-    context.lineTo(WIDTH - PADDING, middle);
-    context.stroke();
-    return;
-  }
-  context.font = getFont(row);
+function drawDivider(context, top) {
+  const middle = top + DIVIDER_HEIGHT / 2;
+  context.save();
+  context.strokeStyle = cssValue("--color-muted");
+  context.setLineDash(DASH);
+  context.beginPath();
+  context.moveTo(PADDING, middle);
+  context.lineTo(WIDTH - PADDING, middle);
+  context.stroke();
+  context.restore();
+}
+
+function drawBarcode(context, text, top) {
+  const bars = getBars(text);
+  const unit = (WIDTH - PADDING * 2) / bars.reduce((sum, width) => sum + width, 0);
   context.fillStyle = cssValue("--color-ink");
-  const isLeft = row.type === "item" || row.type === "roast";
+  let left = PADDING;
+  bars.forEach((width, index) => {
+    if (index % 2 === 0) {
+      context.fillRect(left, top, width * unit, BARCODE_HEIGHT);
+    }
+    left += width * unit;
+  });
+}
+
+function drawStamp(context, row, top) {
+  context.save();
+  context.translate(WIDTH / 2, top + STAMP_HEIGHT / 2);
+  context.rotate(STAMP_ANGLE);
+  context.font = getFont(row);
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillStyle = cssValue("--color-stamp");
+  context.strokeStyle = cssValue("--color-stamp");
+  context.lineWidth = 3;
+  const boxWidth = context.measureText(row.text).width + PADDING;
+  context.strokeRect(-boxWidth / 2, -STAMP_BOX_HEIGHT / 2, boxWidth, STAMP_BOX_HEIGHT);
+  context.fillText(row.text, 0, 0);
+  context.restore();
+}
+
+function drawText(context, row, top) {
+  const hasValue = row.value !== undefined;
+  const isLeft = hasValue || row.type === "roast";
+  context.font = getFont(row);
+  context.fillStyle = cssValue(row.type === "roast" ? "--color-muted" : "--color-ink");
   context.textAlign = isLeft ? "left" : "center";
   row.lines.forEach((line, index) => {
     context.fillText(line, isLeft ? PADDING : WIDTH / 2, top + index * row.lineHeight);
   });
-  if (row.type === "item") {
+  if (hasValue) {
     context.textAlign = "right";
     context.fillText(row.value, WIDTH - PADDING, top);
   }
 }
 
-export function downloadReceipt({ login, rows }) {
+function drawRow(context, row, top) {
+  if (row.type === "divider") {
+    drawDivider(context, top);
+  } else if (row.type === "barcode") {
+    drawBarcode(context, row.text, top);
+  } else if (row.type === "stamp") {
+    drawStamp(context, row, top);
+  } else {
+    drawText(context, row, top);
+  }
+}
+
+export async function downloadReceipt({ login, rows }) {
+  // Canvas silently falls back to another font unless each web font is loaded first
+  await Promise.all(rows.map((row) => document.fonts.load(getFont(row))));
+
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
   const layout = layoutRows(context, rows);
@@ -93,7 +154,6 @@ export function downloadReceipt({ login, rows }) {
   context.scale(SCALE, SCALE);
   drawPaper(context, height);
   context.textBaseline = "top";
-  context.strokeStyle = cssValue("--color-muted");
 
   let top = PADDING;
   for (const row of layout) {
