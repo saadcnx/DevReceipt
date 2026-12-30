@@ -9,17 +9,15 @@
 
 @keyframes receipt-print {
   0% {
-    opacity: 0;
-    transform: translateY(-18px);
-    clip-path: inset(0 0 100% 0);
+    opacity: 0.92;
+    transform: translateY(-100%);
   }
-  20% {
+  12% {
     opacity: 1;
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    clip-path: inset(0 0 -14px 0);
   }
 }
 
@@ -40,7 +38,7 @@
 }
 
 .receipt-paper.is-printing {
-  animation: receipt-print 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: receipt-print 1.05s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

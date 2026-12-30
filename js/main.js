@@ -63,27 +63,19 @@ async function handleSubmit(event, dom) {
   }
 }
 
-function initLogoFallback() {
-  const logoImg = document.getElementById("brand-logo-img");
-  const fallback = document.getElementById("brand-logo-fallback");
-  if (!logoImg || !fallback) return;
-
-  const showFallback = () => {
-    logoImg.hidden = true;
-    fallback.hidden = false;
-  };
-
-  logoImg.addEventListener("error", showFallback, { once: true });
-  if (logoImg.complete && logoImg.naturalWidth === 0) {
-    showFallback();
-  }
-}
-
 function init() {
-  initLogoFallback();
   const dom = getDomRefs();
 
   dom.form.addEventListener("submit", (event) => handleSubmit(event, dom));
+
+  document.querySelectorAll(".chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (getState().isLoading) return;
+      const handle = btn.dataset.username || "";
+      dom.input.value = handle;
+      dom.form.requestSubmit();
+    });
+  });
 
   dom.downloadBtn.addEventListener("click", () => {
     const { lastReceipt } = getState();

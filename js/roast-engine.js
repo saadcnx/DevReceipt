@@ -55,75 +55,81 @@ export function generateRoasts(stats) {
   if (stats.totalStars === 0) {
     roasts.push("0 stars (mom's account doesn't count).");
   } else if (stats.totalStars < 10) {
-    roasts.push(`Only ${stats.totalStars} star${stats.totalStars === 1 ? "" : "s"} across ${stats.fetchedRepos} repos. Bold portfolio.`);
+    roasts.push(`${stats.totalStars} star${stats.totalStars === 1 ? "" : "s"} across ${stats.fetchedRepos} repos. Even your alt tab is embarrassed.`);
+  } else if (stats.totalStars >= 5000) {
+    roasts.push(`${stats.totalStars} stars and people still open PRs asking you to rewrite it in Rust.`);
   } else if (stats.totalStars >= 500) {
-    roasts.push(`${stats.totalStars} stars and still fighting CSS margins probably.`);
+    roasts.push(`${stats.totalStars} stars. Still closing issues with 'wontfix' and a thumbs-down.`);
   } else if (stats.totalStars >= 100) {
-    roasts.push(`${stats.totalStars} stars. Enough clout to argue on Hacker News.`);
+    roasts.push(`${stats.totalStars} stars. Enough clout to get ratioed in GitHub Discussions.`);
   }
 
   if (stats.publicRepos === 0) {
-    roasts.push("0 public repos. Professional lurker energy.");
+    roasts.push("0 public repos. Reading the README is the closest you get to shipping.");
   } else if (stats.publicRepos >= 50 && stats.totalStars < 20) {
-    roasts.push(`${stats.publicRepos} repos and ${stats.totalStars} stars. Quantity over quality champion.`);
+    roasts.push(`${stats.publicRepos} repos, ${stats.totalStars} stars. Serial starter, never finisher.`);
   } else if (stats.forkedRepos > stats.originalRepos && stats.forkedRepos > 0) {
-    roasts.push(`${stats.forkedRepos} forks vs ${stats.originalRepos} original repos. Certified Ctrl+C architect.`);
+    roasts.push(`${stats.forkedRepos} forks vs ${stats.originalRepos} original repos. Forked it in 2019, still hasn't run npm install.`);
   }
 
-  if (stats.archivedRepos >= 3) {
-    roasts.push(`${stats.archivedRepos} archived repos. A literal graveyard of weekend ideas.`);
+  if (stats.archivedRepos >= 5) {
+    roasts.push(`${stats.archivedRepos} archived repos. A whole cemetery of 'I'll finish this on PTO'.`);
   } else if (stats.archivedRepos > 0) {
-    roasts.push(`${stats.archivedRepos} archived repo${stats.archivedRepos === 1 ? "" : "s"}. At least you admit defeat cleanly.`);
+    roasts.push(`${stats.archivedRepos} archived repo${stats.archivedRepos === 1 ? "" : "s"}. Put a chalk outline around that side project.`);
   }
 
   if (stats.followers === 0) {
-    roasts.push("0 followers. Even spam bots skipped you.");
+    roasts.push("0 followers. Even scrapers skipped your profile.");
   } else if (stats.following > stats.followers * 3 && stats.following >= 15) {
-    roasts.push(`Following ${stats.following} with ${stats.followers} followers. Desperate follow-for-follow vibes.`);
+    roasts.push(`Following ${stats.following} for ${stats.followers} followers. Aggressive follow-back bait.`);
   } else if (stats.followers > stats.following * 10 && stats.followers >= 50) {
-    roasts.push(`${stats.followers} followers, following ${stats.following}. Too famous to follow back.`);
+    roasts.push(`${stats.followers} followers, following ${stats.following}. Left every coworker on read.`);
   }
 
   if (!stats.hasBio) {
-    roasts.push("Empty bio. Mystery dev or zero personality—flip a coin.");
+    roasts.push("Blank bio. Either a 10x systems legend or scared to commit to a sentence.");
   }
 
   if (stats.daysSinceLastPush === null) {
-    roasts.push("No push date found. Is this account just a souvenir?");
+    roasts.push("Zero pushes on record. Decorative account only.");
   } else if (stats.daysSinceLastPush > 365) {
-    roasts.push(`Last push was ${stats.daysSinceLastPush} days ago. Welcome back from hibernation.`);
+    roasts.push(`${stats.daysSinceLastPush} days since last push. Carbon-dating your last commit.`);
   } else if (stats.daysSinceLastPush > 90) {
-    roasts.push(`${stats.daysSinceLastPush} days since last push. Side projects are crying.`);
+    roasts.push(`${stats.daysSinceLastPush} days idle. Your staging branch filed for emancipation.`);
   } else if (stats.daysSinceLastPush === 0) {
-    roasts.push("Pushed code today. Go drink water and touch grass.");
+    roasts.push("Pushed today. Somebody tell CI to check your pulse.");
   }
 
   if (stats.topLanguage === "JavaScript") {
-    roasts.push("Top lang: JavaScript. node_modules weighs more than your laptop.");
+    roasts.push("Top lang: JS. 400 MB of node_modules for a button that does nothing.");
   } else if (stats.topLanguage === "TypeScript") {
-    roasts.push("Top lang: TypeScript. Spending half your life arguing with the compiler.");
+    roasts.push("Top lang: TS. Added 12 generics to avoid writing a 3-line check.");
   } else if (stats.topLanguage === "Python") {
-    roasts.push("Top lang: Python. Indentation errors keep you humble.");
+    roasts.push("Top lang: Python. One stray space away from a breakdown.");
+  } else if (stats.topLanguage === "C" || stats.topLanguage === "C++") {
+    roasts.push(`Top lang: ${stats.topLanguage}. One missing free() from a war crime.`);
+  } else if (stats.topLanguage === "Shell") {
+    roasts.push("Top lang: Shell. Raw-dogging regex and hoping quotes hold.");
   } else if (stats.topLanguage === "HTML" || stats.topLanguage === "CSS") {
-    roasts.push(`Top lang: ${stats.topLanguage}. Divs all the way down.`);
+    roasts.push(`Top lang: ${stats.topLanguage}. Centering a div is your entire personality.`);
   } else if (stats.topLanguage === "NONE") {
-    roasts.push("No top language detected. Pure vibes, zero syntax.");
+    roasts.push("No language detected. Pure markdown, zero compiled regrets.");
   }
 
   if (stats.reposWithoutDesc >= 5) {
-    roasts.push(`${stats.reposWithoutDesc} repos have no description. Future you hates present you.`);
+    roasts.push(`${stats.reposWithoutDesc} repos with no description. 'test2-final-v3' energy.`);
   }
 
   if (stats.accountYears >= 5 && stats.totalStars < 50) {
-    roasts.push(`${stats.accountYears} years on GitHub and still under 50 stars. Veteran lurker.`);
+    roasts.push(`${stats.accountYears} years on GitHub, under 50 stars. Vintage unread backlog.`);
   }
 
   if (stats.isHireable && !stats.hasBio && !stats.hasBlog) {
-    roasts.push("Marked 'hireable' with no bio and no website. Confident!");
+    roasts.push("Hireable with no bio and no link. Recruiters have to use a Ouija board.");
   }
 
   if (roasts.length === 0) {
-    roasts.push("Suspiciously clean profile. Did you delete the bad repos before testing?");
+    roasts.push("Zero red flags found. Suspiciously normal—did you squash your mistakes?");
   }
 
   return roasts.slice(0, 5);

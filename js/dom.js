@@ -29,4 +29,7 @@ export function setBusyUI(dom, isBusy) {
   dom.input.disabled = isBusy;
   dom.downloadBtn.disabled = isBusy;
   dom.clearBtn.disabled = isBusy;
+  document.querySelectorAll(".chip-btn").forEach((btn) => {
+    btn.disabled = isBusy;
+  });
 }

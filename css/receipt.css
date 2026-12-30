@@ -1,7 +1,31 @@
+.printer-housing {
+  width: 100%;
+  max-width: calc(var(--receipt-max-width) + 32px);
+  padding: 10px 14px;
+  background-color: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  position: relative;
+  z-index: 3;
+}
+
+.printer-slot {
+  height: 5px;
+  width: 100%;
+  background-color: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.receipt-feed {
+  width: 100%;
+  max-width: var(--receipt-max-width);
+  overflow: hidden;
+  padding-bottom: 18px;
+  margin-top: -1px;
+}
+
 .receipt-paper {
   position: relative;
   width: 100%;
-  max-width: var(--receipt-max-width);
   background-color: var(--bg-paper);
   color: var(--ink-primary);
   font-family: var(--font-mono);
