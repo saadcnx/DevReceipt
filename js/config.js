@@ -3,10 +3,10 @@ export const CONFIG = Object.freeze({
   REPOS_PER_PAGE: 100,
   USERNAME_REGEX: /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i,
   LOADING_MESSAGES: [
-    "Scanning GitHub regrets...",
+    "Fetching public profile...",
     "Counting unmerged side projects...",
     "Auditing commit excuses...",
-    "Printing thermal roast..."
+    "Setting paper slip..."
   ],
   CANVAS: {
     WIDTH: 460,

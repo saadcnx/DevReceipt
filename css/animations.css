@@ -1,13 +1,16 @@
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.75;
   }
 }
 
 @keyframes receipt-print {
   0% {
     opacity: 0;
-    transform: translateY(-28px);
+    transform: translateY(-18px);
     clip-path: inset(0 0 100% 0);
   }
   20% {
@@ -16,20 +19,32 @@
   100% {
     opacity: 1;
     transform: translateY(0);
-    clip-path: inset(0 0 -16px 0);
+    clip-path: inset(0 0 -14px 0);
   }
 }
 
-.loader-spinner {
-  animation: spin 0.75s linear infinite;
+.loader .skeleton-line {
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.loader .skeleton-line:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loader .skeleton-line:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.loader .skeleton-line:nth-child(4) {
+  animation-delay: 0.45s;
 }
 
 .receipt-paper.is-printing {
-  animation: receipt-print 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: receipt-print 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader-spinner,
+  .loader .skeleton-line,
   .receipt-paper.is-printing {
     animation: none;
   }

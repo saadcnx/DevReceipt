@@ -1,6 +1,6 @@
 @media (max-width: 600px) {
   .page-shell {
-    padding: 20px 12px 40px;
+    padding: 20px 12px 44px;
   }
 
   .site-header {
@@ -17,31 +17,28 @@
   }
 
   .main-card {
-    padding: 24px 16px 34px;
-    min-height: 440px;
-    gap: 22px;
+    padding: 28px 18px 36px;
+    min-height: 460px;
+    gap: 24px;
   }
 
   .input-row {
     flex-wrap: wrap;
   }
 
-  .input-prefix {
-    margin-right: 0;
-    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-  }
-
   .username-input {
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    min-width: 140px;
   }
 
-  #generate-btn {
-    width: 100%;
+  .input-row .btn-primary {
+    flex: 1 1 100%;
+    border-left: 0;
+    border-top: 1px solid var(--border-strong);
   }
 
   .receipt-paper {
     padding: 24px 16px 30px;
-    font-size: 12px;
+    font-size: 11.5px;
   }
 
   .receipt-actions {

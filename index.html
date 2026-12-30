@@ -19,11 +19,29 @@
       <h1 class="brand-title">DevReceipt</h1>
       <span class="brand-pipe" aria-hidden="true">|</span>
       <a class="brand-logo-link" href="https://zerocommit.dev" target="_blank" rel="noopener noreferrer" aria-label="ZeroCommit">
-        <img class="brand-logo" src="https://earlybird.zerocommit.dev/zerocommit.svg" alt="ZeroCommit logo">
+        <img
+          id="brand-logo-img"
+          class="brand-logo"
+          src="https://earlybird.zerocommit.dev/zerocommit.svg"
+          alt="ZeroCommit"
+        >
+        <span id="brand-logo-fallback" class="brand-logo-fallback" hidden>
+          <svg class="brand-logo-svg" viewBox="0 0 112 20" width="112" height="20" role="img" aria-label="ZeroCommit">
+            <circle cx="8" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="5" y1="13" x2="11" y2="7" stroke="currentColor" stroke-width="1.6" />
+            <text x="19" y="14.5" fill="currentColor" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.08em">ZEROCOMMIT</text>
+          </svg>
+        </span>
       </a>
     </header>
 
     <main class="main-card" id="main-content" role="main">
+      <div class="editorial-masthead">
+        <p class="editorial-kicker"><span class="accent-dot" aria-hidden="true"></span>ISSUE 01 / PUBLIC AUDIT</p>
+        <h2 class="editorial-display">Commit ledger &amp; roast slip.</h2>
+        <p class="editorial-lead">Enter a GitHub handle to inspect public repos, stars, and unmerged habits.</p>
+      </div>
+
       <section class="search-section" aria-label="GitHub username lookup">
         <form id="receipt-form" class="receipt-form" novalidate>
           <label for="username-input" class="visually-hidden">GitHub username</label>
@@ -50,13 +68,20 @@
         <div id="error-box" class="error-box" role="alert" aria-live="assertive" hidden></div>
 
         <div id="loader" class="loader" role="status" aria-live="polite" hidden>
-          <span class="loader-spinner" aria-hidden="true"></span>
-          <span id="loader-text" class="loader-text">Scanning GitHub regrets...</span>
+          <div class="loader-meta">
+            <span class="loader-rule" aria-hidden="true"></span>
+            <span id="loader-text" class="loader-text">Fetching public profile...</span>
+          </div>
+          <div class="skeleton-stack" aria-hidden="true">
+            <span class="skeleton-line skeleton-line--short"></span>
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line skeleton-line--medium"></span>
+          </div>
         </div>
       </section>
 
       <section id="receipt-stage" class="receipt-stage" aria-live="polite" hidden>
-        <div class="receipt-slot" aria-hidden="true"></div>
         <article id="receipt-paper" class="receipt-paper" aria-label="Generated GitHub roast receipt"></article>
 
         <div id="receipt-actions" class="receipt-actions">
