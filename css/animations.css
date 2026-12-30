@@ -1,0 +1,21 @@
+.is-printing {
+  animation: print-in 1.2s steps(24, end) both;
+}
+
+@keyframes print-in {
+  from {
+    clip-path: inset(-1rem -1rem 100% -1rem);
+    transform: translateY(-1rem);
+  }
+
+  to {
+    clip-path: inset(-1rem -1rem -1rem -1rem);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-printing {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-md);
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  .brand,
+  .separator {
+    font-size: 1.4rem;
+  }
+}

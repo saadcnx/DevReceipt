@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevReceipt | GitHub roast receipts</title>
+  <link rel="icon" href="https://earlybird.zerocommit.dev/zerocommit.svg">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/receipt.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="brand">DevReceipt</h1>
+    <span class="separator" aria-hidden="true">|</span>
+    <img class="logo" src="https://earlybird.zerocommit.dev/zerocommit.svg" alt="ZeroCommit">
+  </header>
+
+  <main class="card">
+    <form id="form" class="form" novalidate>
+      <label for="username">GitHub username</label>
+      <div class="form-row">
+        <input id="username" name="username" type="text" placeholder="octocat"
+          autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error">
+        <button id="submit" class="button" type="submit">Print receipt</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="status" class="status" role="status"></p>
+
+    <section id="result" class="result" aria-label="Your receipt" hidden>
+      <div id="paper" class="paper">
+        <article id="receipt" class="receipt" tabindex="-1"></article>
+      </div>
+      <button id="download" class="button" type="button">Download Receipt</button>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+const byId = (id) => document.getElementById(id);
+
+export const elements = {
+  form: byId("form"),
+  input: byId("username"),
+  submit: byId("submit"),
+  error: byId("error"),
+  status: byId("status"),
+  result: byId("result"),
+  paper: byId("paper"),
+  receipt: byId("receipt"),
+  download: byId("download"),
+};
+
+function createRow({ type, text, value }) {
+  const node = document.createElement("div");
+  node.className = `row-${type}`;
+  if (type === "divider") {
+    node.setAttribute("aria-hidden", "true");
+  } else if (type === "item") {
+    for (const content of [text, value]) {
+      const span = document.createElement("span");
+      span.textContent = content;
+      node.append(span);
+    }
+  } else {
+    node.textContent = text;
+  }
+  return node;
+}
+
+export function renderReceipt({ rows }) {
+  elements.receipt.replaceChildren(...rows.map(createRow));
+  elements.result.hidden = false;
+  elements.paper.classList.remove("is-printing");
+  // Forces a reflow so the animation restarts
+  void elements.paper.offsetWidth;
+  elements.paper.classList.add("is-printing");
+  elements.receipt.focus({ preventScroll: true });
+}
+
+export function showError(message) {
+  elements.error.textContent = message;
+  elements.error.hidden = !message;
+}

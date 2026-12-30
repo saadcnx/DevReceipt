@@ -1,0 +1,15 @@
+:root {
+  --color-page: #000;
+  --color-card: #fff;
+  --color-paper: #fbfaf4;
+  --color-ink: #161616;
+  --color-muted: #5c5c5c;
+  --color-error: #b00020;
+  --font-ui: system-ui, "Segoe UI", sans-serif;
+  --font-receipt: "Courier New", Courier, monospace;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --radius: 4px;
+  --tooth: 8px;
+}
