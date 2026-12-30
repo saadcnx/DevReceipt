@@ -1,0 +1,176 @@
+.printer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-lg) var(--space-md) var(--space-sm);
+  border: 3px solid var(--color-ink);
+  border-radius: 2rem 2rem var(--radius) var(--radius);
+  background: var(--color-accent);
+  box-shadow: inset 0 -0.75rem 0 rgb(0 0 0 / 0.15), 0 6px 0 var(--color-ink);
+  font-family: var(--font-receipt);
+}
+
+.face {
+  display: grid;
+  grid-template-columns: repeat(2, 1.5rem);
+  justify-items: center;
+  gap: var(--space-sm);
+}
+
+.eye {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-ink) 35%, var(--color-card) 40%);
+  animation: wink 4s infinite;
+}
+
+.mouth {
+  grid-column: 1 / -1;
+  width: 2rem;
+  height: 0.5rem;
+  border-top: 3px solid var(--color-ink);
+}
+
+.screen {
+  padding: var(--space-sm);
+  border: 3px solid var(--color-ink);
+  border-radius: 0.5rem;
+  background: #10241a;
+  color: #6dffa8;
+}
+
+.printer-name {
+  font-size: 0.75rem;
+}
+
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lcd {
+  display: inline-block;
+  padding-left: 100%;
+  font-weight: 700;
+  animation: scroll-text 9s linear infinite;
+}
+
+.lights {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.lights span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: #35d07f;
+}
+
+.lights span:nth-child(2) {
+  background: var(--color-card);
+}
+
+.lights span:nth-child(3) {
+  background: var(--color-stamp);
+}
+
+.sticker {
+  position: absolute;
+  top: -0.5rem;
+  right: var(--space-lg);
+  padding: 0 var(--space-sm);
+  border: 2px dashed var(--color-ink);
+  background: var(--color-card);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  rotate: 4deg;
+}
+
+.slot {
+  grid-column: 1 / -1;
+  height: 0.75rem;
+  border-radius: 1rem;
+  background: var(--color-ink);
+}
+
+.empty,
+.result .paper {
+  margin-top: -0.75rem;
+}
+
+.card:has([aria-busy="true"]) .printer {
+  animation: rumble 0.15s linear infinite;
+}
+
+.card:has([aria-busy="true"]) .lights span {
+  animation: blink 0.4s steps(2) infinite;
+}
+
+.card:has([aria-busy="true"]) .mouth,
+.card:has(.result:not([hidden])) .mouth {
+  height: 1rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 0 0 2rem 2rem;
+  background: var(--color-stamp);
+}
+
+@keyframes wink {
+  0%,
+  92%,
+  100% {
+    scale: 1;
+  }
+
+  96% {
+    scale: 1 0.1;
+  }
+}
+
+@keyframes scroll-text {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rumble {
+  25% {
+    translate: -2px 0;
+  }
+
+  75% {
+    translate: 2px 0;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye,
+  .card .printer,
+  .card .lights span {
+    animation: none;
+  }
+
+  .ticker {
+    white-space: normal;
+  }
+
+  .lcd {
+    padding-left: 0;
+    animation: none;
+  }
+}

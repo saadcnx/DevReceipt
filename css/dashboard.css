@@ -99,39 +99,6 @@
   background: var(--color-counter);
 }
 
-.printer {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: var(--space-md);
-  width: 100%;
-  padding: var(--space-md);
-  border-radius: 1rem 1rem var(--radius) var(--radius);
-  background: var(--color-ink);
-  color: var(--color-card);
-  font-family: var(--font-receipt);
-}
-
-.led {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: #35d07f;
-}
-
-.card:has([aria-busy="true"]) .led {
-  background: var(--color-accent);
-  animation: blink 0.4s steps(2) infinite;
-}
-
-.slot {
-  grid-column: 1 / -1;
-  height: 0.5rem;
-  border-radius: 1rem;
-  background: #444;
-}
 
 .empty {
   width: min(22rem, 90%);
@@ -145,10 +112,4 @@
 
 .counter:has(.result:not([hidden])) .empty {
   display: none;
-}
-
-@keyframes blink {
-  to {
-    opacity: 0.2;
-  }
 }

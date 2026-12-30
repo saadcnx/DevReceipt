@@ -14,7 +14,7 @@ export function renderProfile({ login, name, avatar, stats, total, verdict, wors
   elements.tileStars.textContent = `${formatNumber(stats.stars)}${stats.isPartial ? "*" : ""}`;
   elements.tileFollowers.textContent = formatNumber(stats.followers);
   elements.offence.textContent = worst
-    ? `Priciest offence: ${worst.name} (${formatPrice(worst.fee)})`
+    ? `Priciest offence: ${worst.name} (${formatPrice(worst.fee)}). ${worst.text}`
     : "No offences on record.";
   elements.profile.hidden = false;
 }

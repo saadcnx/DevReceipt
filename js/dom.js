@@ -23,6 +23,7 @@ export const elements = {
   tileStars: byId("tile-stars"),
   tileFollowers: byId("tile-followers"),
   offence: byId("offence"),
+  lcd: byId("lcd"),
 };
 
 function createRow({ type, text, value }) {

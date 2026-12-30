@@ -1,4 +1,5 @@
 import { fetchProfile } from "./api.js";
+import { LCD_MESSAGES } from "./config.js";
 import { elements, renderReceipt, showError } from "./dom.js";
 import { downloadReceipt } from "./download.js";
 import { getErrorMessage } from "./error-handler.js";
@@ -21,12 +22,15 @@ async function handleSubmit(event) {
   try {
     const username = validateUsername(elements.input.value);
     setLoading(true);
+    elements.lcd.textContent = LCD_MESSAGES.loading;
     state.receipt = buildReceipt(await fetchProfile(username));
     renderProfile(state.receipt.summary);
     renderReceipt(state.receipt);
+    elements.lcd.textContent = `VERDICT: ${state.receipt.summary.verdict}. NO REFUNDS.`;
   } catch (error) {
     elements.input.setAttribute("aria-invalid", "true");
     showError(getErrorMessage(error));
+    elements.lcd.textContent = LCD_MESSAGES.error;
   } finally {
     setLoading(false);
   }
